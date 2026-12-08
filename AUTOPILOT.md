@@ -299,3 +299,14 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Commit: `c0432345bb321e4c065b5eaac98aa7e56b787ad3`.
 - Static verification: re-fetched the committed `index.html`; confirmed the exact support message and destination are present, existing header support link remains, and `50` IDs have no duplicates. No application JavaScript or processing logic changed. Browser rendering and mobile layout have not been independently tested.
 - Deployment must be verified for the final exact `main` HEAD before calling this change live.
+
+
+### Persistent artwork page ordering — 8 December 2026
+
+- Pass A verified the previous creator-support change at `main`: exact deployment run `48120876574` succeeded for SHA `0fe4aae01310d61bdacb44eda6ed8518846113f9`; build, deploy and status-report jobs all succeeded. Re-fetched `index.html`, `AUTOPILOT.md`, `README.md`, the application smoke test, the line-art regression suite and the line-art engine. Confirmed the Buy Me a Coffee support note and link exist in the actual app source and the prior cycle log records the change.
+- Pass B added accessible earlier/later arrow controls to each artwork card. Reordering updates the gallery array, retains the selected preview item, and saves the sequence of stored photo IDs to project-specific browser local storage. Reopening the same project in the same browser restores the saved order; items added later are appended after the previously ordered items. Removing an image updates the saved order.
+- The Book Interior Builder now explains that PDF export follows the gallery order. Existing PDF logic filters approved, finished artwork from the `items` array, preserving that order.
+- Added three structural smoke checks for the reorder controls, local order save/restore and PDF order explanation/filter. Test commit: `6e314b96a94e1b975dd8cdd55e05a66f395b04f7`. App feature commit: `3946dee6229b7e0cdc9f1fc8fcceb352a17dabc7`. README commit: `a41faddee3024b925ed5d6af260216298264e47a`.
+- Static checks performed from freshly fetched `main` source: inline application JavaScript parses using V8 `new Function`; 50 HTML IDs with no duplicates; ordering function, per-project storage key, restore sorting and PDF order note are present. The smoke harness has 11 assertions after this update; its script syntax must be checked and the suite run in a complete local checkout before claiming its assertions passed.
+- Limitations: no browser interaction test was performed, so arrow-button behaviour, localStorage persistence across reloads, mobile card layout and actual PDF page sequence remain unverified in a live browser. Page order is local to this browser/device, not cloud-synced.
+- Next: verify this cycle's final exact-HEAD Pages deployment, then obtain a browser-based test route to exercise reordering, reload/restore and PDF sequence end-to-end.
