@@ -49,7 +49,7 @@ check('approved paper-and-ink visual direction remains present', /color-scheme:\
 check('artwork cards expose accessible earlier/later page controls', /Move earlier in book/.test(html) && /Move later in book/.test(html) && /aria-label","Move "/.test(html));
 check('page order is saved per project and restored from local storage', html.includes('function saveProjectOrder()') && html.includes('cican-project-order:') && html.includes('projectRecords.sort'));
 check('interior PDF preserves the visible artwork gallery order', html.includes('let ready=items.filter(x=>x.done&&x.approved)') && html.includes('PDF follows the order shown in your artwork gallery'));
-check('book preview builds the same approved-artwork page sequence as the PDF', html.includes('function buildBookPreview()') && html.includes('bookPreviewPages.push({type:"artwork"') && html.includes('bookPreviewPages.push({type:"reverse"'));
+check('book preview and PDF share the approved-artwork page sequence', html.includes('function buildBookPreview()') && html.includes('bookPreviewPages=CicanBookLayout.buildPages(ready,+$("frontPages").value)') && html.includes('pages=CicanBookLayout.buildPages(ready,+$("frontPages").value)'));
 check('book preview provides accessible previous and next page navigation', /id="bookPrev"/.test(html) && /id="bookNext"/.test(html) && /aria-live="polite"/.test(html));
 check('four-page opening option accurately identifies its two blank pages', /4 · Title, copyright and 2 blank pages/.test(html));
 check('book preview creates a thumbnail for every page with direct page navigation', html.includes('function renderBookThumbnails()') && html.includes('bookThumbnailGrid') && html.includes('button.onclick=()=>{bookPreviewIndex=index;renderBookPreviewPage()}'));
@@ -63,6 +63,7 @@ check('print preflight rules load as a separate shared module before the app', h
 check('print preflight regression suite covers independent scenarios', require('fs').readFileSync(path.join(root,'tests/print-preflight-regression.js'),'utf8').includes('unsafe raster dimensions block export'));
 check('print preflight module is loaded before inline application code', html.indexOf('./assets/print-preflight.js') >= 0 && html.indexOf('./assets/print-preflight.js') < html.indexOf('<script>'));
 check('shared book layout module loads as an independent script', /<script src=["']\.\/assets\/book-layout\.js["']><\/script>/.test(html) && html.indexOf('./assets/book-layout.js') < html.indexOf('<script>'));
+check('external app modules are not nested inside script elements', !/<script[^>]*>\s*<script\b/i.test(html));
 check('preview and PDF use the same shared page planner and image-fit geometry', html.includes('CicanBookLayout.buildPages(') && html.includes('CicanBookLayout.fitImage('));
 check('book layout regression suite covers page order and image geometry', fs.readFileSync(path.join(root,'tests/book-layout-regression.js'),'utf8').includes('landscape artwork is contained without distortion'));
 
