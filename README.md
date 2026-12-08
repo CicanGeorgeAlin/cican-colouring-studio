@@ -20,7 +20,7 @@ The first browser-based studio includes:
 - Reduced-resolution working copies for edge analysis to limit memory use, while retaining the original photo locally unchanged.
 - Conservative browser canvas guardrails: output is limited to 12 million pixels and 16,384 pixels per side; custom trim calculations are bounded to 1–20 inches. These are safety limits, not device-memory guarantees.
 - Cancellable batch conversion with per-image error recovery; completed images remain available and unfinished images can be retried.
-- Browser-side black-and-white line-art conversion using Sobel gradient detection with non-maximum suppression to localise edge strokes. Output quality is image-dependent and requires visual review.
+- Browser-side black-and-white line-art conversion using Sobel gradient detection with non-maximum suppression to localise edge strokes. Compact direction storage reduces working memory. Output quality is image-dependent and requires visual review.
 - Original-versus-line-art comparison slider.
 - Local IndexedDB photo storage, organised by project and restored after refresh on the same browser/device.
 - Explicit artwork approval before book assembly.
