@@ -361,3 +361,16 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 
 
 - Final fetched-main verification: inline app JS, preflight module, preflight regression script and structural smoke script all parse. HTML has 60 unique IDs and five local references. Preflight module is loaded before inline app code; PDF export calls preflight and blocks on failed checks. The independent preflight suite was executed against the fetched module/test logic locally: all 10 named scenarios plus page-count/approved-count assertions passed (11 passes). The broader app smoke suite was syntax-checked and contains 25 structural assertions; it was not executed as a complete repository checkout. Browser interaction, PDF generation/inspection, live rendering and publisher comparison remain untested.
+
+
+## Continue — shared interior page plan and geometry
+
+- Pass A verified previous main HEAD `4056e8d273d9fe3f0c4886e90c780375fa9c123a` and Pages run `48125794078` succeeded for that exact SHA. Re-fetched the app, preflight module, preflight tests, structural smoke test, line-art engine/tests and docs. Confirmed previous preflight guard/module/test assets remained present.
+- Pass B found and corrected a malformed nested external-script tag: the line-art and print-preflight scripts had been nested inside one another. They are now independent script elements, and the new book-layout module is also loaded independently before the app.
+- Added `assets/book-layout.js`: one shared page planner now builds opening pages, approved illustrations in gallery order and blank reverse pages; a shared contain-fit geometry function centres artwork within the existing quarter-inch PDF margin.
+- Updated both the on-screen book preview and PDF builder to consume the same page plan; PDF artwork placement now uses the shared geometry function.
+- Added `tests/book-layout-regression.js` with eight deterministic tests for page order, four-page opening option, empty artwork, portrait/landscape/square fit, centring, aspect-ratio preservation and invalid geometry.
+- Updated the structural smoke suite to check independent script loading and shared planner/geometry use; README documents the module and its limits.
+- Commits: app integration `43cceba6236e0fe74e30abb202007961e039b208`; layout module `4153942059c9dbd9779cf5d3a5f73622b73d4b6d`; layout tests `1f6ecb49612e6de786ef49f7a667b3595fdaba3f`; smoke checks and docs recorded in subsequent commits.
+- Validation still required before cycle completion: execute layout tests, preflight tests and line-art tests; parse app and smoke JavaScript; check HTML IDs and local references; re-fetch all changed files; confirm Pages deployment for exact final main HEAD.
+- Limitations: no browser rendering or actual PDF file inspection was performed; jsPDF remains CDN-loaded. Shared planner/geometry unit tests do not certify printer acceptance.
