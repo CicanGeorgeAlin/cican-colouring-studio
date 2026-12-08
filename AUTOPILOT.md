@@ -290,3 +290,12 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - New test commit: `f1b5b2b9b2a3efe18fa4196af8207aadbaec67cf`. README commit: `04d0ec04814152bd2fd280913f446ab850270110`.
 - Limitations: this is static validation, not a browser interaction suite. Live browser rendering, upload/retry, IndexedDB restore, actual PDF export, real-photo quality and physical mobile testing remain outstanding.
 - Next: verify this cycle's final exact-HEAD Pages deployment, then obtain a browser-based test route or a reproducible local browser test setup before claiming end-to-end feature coverage.
+
+
+### Creator-support message near the homepage introduction — 8 December 2026
+
+- Added a warm, optional Buy Me a Coffee message directly below the opening product overview and beside the existing founder story. Wording: “I helped you create your dream colouring book. When your book makes a sale, don’t forget to buy me a coffee — your support helps me keep improving CICAN Colouring Studio.”
+- The message links to the existing Buy Me a Coffee page; it does not collect payments or automatically take a portion of book sales. The support is voluntary.
+- Commit: `c0432345bb321e4c065b5eaac98aa7e56b787ad3`.
+- Static verification: re-fetched the committed `index.html`; confirmed the exact support message and destination are present, existing header support link remains, and `50` IDs have no duplicates. No application JavaScript or processing logic changed. Browser rendering and mobile layout have not been independently tested.
+- Deployment must be verified for the final exact `main` HEAD before calling this change live.
