@@ -332,3 +332,14 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Performance refinement: page thumbnails are built once when the preview opens; Previous/Next and thumbnail selection update only the active-page marker, avoiding repeated thumbnail image generation on every navigation.
 - Limitations: no browser interaction test or mobile layout test; thumbnail image rendering and jump actions are verified structurally only. The thumbnail grid can grow with very long books and currently has no virtualization. It is not a printer proof.
 - Next: verify final deployment, then browser-test thumbnail jumps and active-page state with short and long sample books; assess thumbnail performance on mobile.
+
+
+### Print-readiness preflight — 8 December 2026
+
+- Pass A verified previous Continue at exact SHA `7c7914314c53a0235ed8dfeea87cc97a4ac656b7`; Pages run `48123058392` succeeded for that exact SHA, with build, deploy and report-build-status jobs all green. Re-fetched app, autopilot log, README, both test files and line-art engine. Confirmed the thumbnail overview and page-jump logic are in the deployed source; docs describe the overview.
+- Added a **Check print readiness** action ahead of interior PDF export. It reports blocking issues, warnings and notes; summarizes trim size, target raster dimensions, selected DPI, approved artwork count and expected page count. Checks include approved artwork present/current, artwork canvas dimensions match selected settings, browser output limits, unsupported bleed in current PDF builder, custom trim bounds, estimated source detail below 300 DPI, crop mode, unapproved finished pages, and missing title/author.
+- PDF export now runs the same preflight first and stops when blocking issues exist. Low source-detail and crop observations remain warnings, not automatic blockers. The checks are deliberately limited to what the current browser app can inspect; they do not certify a file against KDP, Lulu or any other printer.
+- Added four structural assertions to `tests/app-smoke.js`; test commit `8cb0b1ea263729b05b32db7a2a8982299fd67040`. Feature commit `b031592570c74b0b6701e4904c328b7de3dfed8b`. README update: `38cf4ed0b2a7ae38cd6ab48596c7bd82de76d313`.
+- Validation still required after documentation and final log update: fetch final `main` files, parse all inline application scripts and test script, check unique HTML IDs, confirm preflight/export guard assertions and verify the Pages run for exact final HEAD.
+- Limitations: no browser interaction test, no real PDF content inspection and no publisher-template comparison. Structural tests are present but the full smoke suite is not claimed as executed.
+- Next: use a browser to exercise passing and failing preflight scenarios, then validate actual PDF page count and image placement against the preview.
