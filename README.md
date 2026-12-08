@@ -104,3 +104,8 @@ Open Book builder and select **Preview book** to inspect the generated interior 
 
 
 The interior preview also includes an **All pages at a glance** thumbnail overview. Each thumbnail identifies its page number and type; select one to jump directly to that page. The current page is indicated in the thumbnail list. This overview is generated in the browser from the current approved artwork and opening-page settings.
+
+
+### Print-readiness preflight
+
+Before building an interior PDF, use **Check print readiness** to review basic studio checks: approved artwork availability and dimensions, browser-processing limits, non-bleed PDF support, custom trim bounds, low estimated source detail, crop settings, missing approvals, and title/author fields. Blocking issues prevent PDF export; warnings ask the creator to inspect or correct the project. This is a local, rule-based assistant—not a publisher-specific certification or guarantee of acceptance. Always check the selected printer's current template and requirements.
