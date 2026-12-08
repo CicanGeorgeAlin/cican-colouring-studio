@@ -3,7 +3,7 @@
 function processGrayscaleClean(gray,width,height,options={}){
  if(!gray||gray.length!==width*height||width<5||height<5)throw new Error("Invalid grayscale image dimensions");
  const n=width*height,smoothed=new Float32Array(n),magnitude=new Float32Array(n),direction=new Uint8Array(n),suppressed=new Float32Array(n),out=new Uint8ClampedArray(n);
- const detail=options.detail||"balanced",rangeSigma=detail==="fine"?38:detail==="bold"?22:30,spatial=[[1,2,3,2,1],[2,4,5,4,2],[3,5,6,5,3],[2,4,5,4,2],[1,2,3,2,1]];
+ const detail=options.detail||"balanced",rangeSigma=detail==="fine"?38:detail==="bold"?22:30,spatial=[[1,2,1],[2,4,2],[1,2,1]];
  // Edge-preserving 5x5 bilateral smoothing suppresses sensor grain while retaining strong boundaries.
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
   const k=y*width+x,center=gray[k];let sum=0,weight=0;
