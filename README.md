@@ -121,4 +121,4 @@ The app's structural smoke checks also verify that the standalone preflight modu
 
 ### Shared book layout and page geometry
 
-The interior preview and PDF export use the same planner in `assets/book-layout.js` for opening pages, approved illustrations in gallery order, and blank reverse pages. The planner also calculates centred contain-fit image placement inside a quarter-inch margin. Run `node tests/book-layout-regression.js` for deterministic page-sequence and geometry tests. These tests validate the shared layout calculations, not a rendered PDF file or printer acceptance.
+The interior preview and PDF export use the same planner in `assets/book-layout.js` for opening pages, approved illustrations in gallery order, and blank reverse pages. The planner also calculates centred contain-fit image placement inside a quarter-inch margin and provides the PDF page renderer used by the app. Run `node tests/book-layout-regression.js` for deterministic page-sequence, geometry and mocked PDF-call tests. The mock verifies page creation, text, image order and blank reverse pages, but it does not create or inspect a real PDF file or certify printer acceptance.
