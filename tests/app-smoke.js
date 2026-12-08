@@ -53,6 +53,7 @@ check('book preview provides accessible previous and next page navigation', /id=
 check('four-page opening option accurately identifies its two blank pages', /4 · Title, copyright and 2 blank pages/.test(html));
 check('book preview creates a thumbnail for every page with direct page navigation', html.includes('function renderBookThumbnails()') && html.includes('bookThumbnailGrid') && html.includes('button.onclick=()=>{bookPreviewIndex=index;renderBookPreviewPage()}'));
 check('selected thumbnail reflects the current page accessibly', html.includes('aria-current') && html.includes('index===bookPreviewIndex?"page":"false"') && html.includes('Go to page '));
+check('page navigation updates thumbnail selection without rebuilding all thumbnails', html.includes('function updateActiveBookThumbnail()') && html.includes('updateActiveBookThumbnail()}function buildBookPreview()'));
 
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
