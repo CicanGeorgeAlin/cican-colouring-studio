@@ -54,6 +54,10 @@ check('four-page opening option accurately identifies its two blank pages', /4 Â
 check('book preview creates a thumbnail for every page with direct page navigation', html.includes('function renderBookThumbnails()') && html.includes('bookThumbnailGrid') && html.includes('button.onclick=()=>{bookPreviewIndex=index;renderBookPreviewPage()}'));
 check('selected thumbnail reflects the current page accessibly', html.includes('aria-current') && html.includes('index===bookPreviewIndex?"page":"false"') && html.includes('Go to page '));
 check('page navigation updates thumbnail selection without rebuilding all thumbnails', html.includes('function updateActiveBookThumbnail()') && html.includes('updateActiveBookThumbnail()}function buildBookPreview()'));
+check('print preflight reports blocking issues, warnings and page dimensions', html.includes('function runPrintPreflight()') && html.includes('Blocking issues') && html.includes('Warnings') && html.includes('target raster:'));
+check('PDF export runs preflight and stops on blocking issues', html.includes('let preflight=runPrintPreflight();if(!preflight.ok)'));
+check('preflight checks approved artwork dimensions and low source resolution', html.includes('x.canvas.width!==d.pw||x.canvas.height!==d.ph') && html.includes('effectiveDpi||0)<300'));
+check('preflight flags unsupported bleed and custom trim limits', html.includes('current interior PDF builder is non-bleed only') && html.includes('cw<1||cw>20||ch<1||ch>20'));
 
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
