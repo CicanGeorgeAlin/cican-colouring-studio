@@ -124,7 +124,7 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Priority queue
 
-0. **Quality and reliability:** photo diagnostics, safer working-copy processing, visible progress, guarded batch exports and cancellation/recovery are implemented in first pass. Next test representative high-resolution, portrait, landscape, dark, bright and blurry photos on desktop and mobile; tune warnings, memory use and export reliability.
+0. **Quality and reliability:** photo diagnostics, safer working-copy processing, visible progress, guarded batch exports, cancellation/recovery and settings-change recalculation are implemented in first pass. Changing trim size, DPI, bleed or artwork fit now recalculates source-quality warnings and line-art previews, and clears approvals so altered artwork must be reviewed again. Next test representative high-resolution, portrait, landscape, dark, bright and blurry photos on desktop and mobile; tune warnings, memory use and export reliability.
 1. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
 2. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
 3. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
@@ -149,3 +149,13 @@ The latest reliability improvement adds a user-cancellable batch conversion loop
 - Added per-image error handling so one failed image does not abort the remaining batch; failed images remain retryable after adjusting settings.
 - Prevented the post-cancellation preview selection from accidentally starting another conversion.
 - Validation: JavaScript syntax parsed successfully; duplicate HTML IDs check passed. Full browser/device and real-photo tests remain outstanding.
+
+
+### Print-setting recalculation and approval safety — 8 December 2026
+
+- Code commit: `3d4329ff7473f06bf02bb5e6cb8153c323c9d4d2`.
+- Found a workflow correctness gap: changing trim size, DPI, bleed or artwork fit refreshed existing artwork but did not refresh the source-resolution/quality diagnostics. Previously approved artwork could also remain approved after the output changed.
+- Updated the settings refresh path to recalculate quality diagnostics and line-art previews for all loaded photos, including previously failed photos where possible.
+- Clears previous approvals after a print-setting change so the user must inspect and approve the newly generated output.
+- Per-image failures are caught and surfaced without preventing other photos from refreshing.
+- Validation: JavaScript syntax parsed successfully; 49 HTML IDs checked with no duplicates. This is static validation, not a substitute for browser/device tests.
