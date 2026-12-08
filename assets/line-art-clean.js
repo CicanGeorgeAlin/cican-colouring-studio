@@ -4,12 +4,12 @@ function processGrayscaleClean(gray,width,height,options={}){
  if(!gray||gray.length!==width*height||width<5||height<5)throw new Error("Invalid grayscale image dimensions");
  const n=width*height,smoothed=new Float32Array(n),magnitude=new Float32Array(n),direction=new Uint8Array(n),suppressed=new Float32Array(n),out=new Uint8ClampedArray(n);
  const detail=options.detail||"balanced",rangeSigma=detail==="fine"?38:detail==="bold"?22:30,spatial=[[1,2,1],[2,4,2],[1,2,1]];
- // Edge-preserving 5x5 bilateral smoothing suppresses sensor grain while retaining strong boundaries.
+ // Edge-preserving 3x3 bilateral smoothing suppresses sensor grain while retaining strong boundaries.
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
   const k=y*width+x,center=gray[k];let sum=0,weight=0;
-  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
    const xx=Math.max(0,Math.min(width-1,x+dx)),yy=Math.max(0,Math.min(height-1,y+dy)),v=gray[yy*width+xx],diff=v-center;
-   const w=spatial[dy+2][dx+2]*Math.exp(-(diff*diff)/(2*rangeSigma*rangeSigma));sum+=v*w;weight+=w;
+   const w=spatial[dy+1][dx+1]*Math.exp(-(diff*diff)/(2*rangeSigma*rangeSigma));sum+=v*w;weight+=w;
   }
   smoothed[k]=sum/weight;
  }
