@@ -10,6 +10,8 @@ Website: https://cicangeorgealin.github.io/cican-colouring-studio/
 The first browser-based studio includes:
 
 - A public-facing product homepage with a guided creation-to-publishing workflow.
+- Founder line-art portrait and founder credit, with public-display permission confirmed.
+- Interim privacy notice and terms of use linked from the site footer.
 - A Buy Me a Coffee support link.
 - A curated publisher directory covering KDP, Lulu, IngramSpark, Bookvault, Mixam Ireland and Blurb, with official guidance links.
 
@@ -33,6 +35,14 @@ The first browser-based studio includes:
 CICAN Colouring Studio is being developed as a guided publishing platform, not only an image converter. Planned modules include project management, photo quality checks, improved line-art processing, book layout and preview, publisher-specific export profiles, print preflight, publishing education, and marketing tools.
 
 The initial product is intended to be free to use. Optional support is available through Buy Me a Coffee. Paid subscriptions, cloud storage, accounts, payment processing and premium features are future possibilities only; they are not currently implemented or promised.
+
+## Privacy, rights and legal readiness
+
+- The current app is designed to process photographs locally in the browser; it does not upload photo files to a CICAN server.
+- Original images, project notes and project names may persist in browser IndexedDB/localStorage on the same device until removed or browser site data is cleared.
+- PDF export loads jsPDF from cdnjs; publisher and support links open third-party services.
+- `privacy.html` and `terms.html` are interim prototype notices, not legal certification. A dedicated public privacy contact email and complete controller contact details must be added, and the notices reviewed for applicable Irish/EU law before commercial launch.
+- Users are responsible for rights and permissions for photographs, identifiable people, text and other content they publish.
 
 ## Important print-production limits
 
