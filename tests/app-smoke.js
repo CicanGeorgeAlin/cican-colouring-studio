@@ -69,5 +69,10 @@ check('external app modules are not nested inside script elements', !/<script[^>
 check('preview and PDF use the same shared page planner and image-fit geometry', html.includes('CicanBookLayout.buildPages(') && html.includes('CicanBookLayout.fitImage(') && html.includes('CicanBookLayout.renderPdfPages('));
 check('book layout regression suite covers page order and image geometry', fs.readFileSync(path.join(root,'tests/book-layout-regression.js'),'utf8').includes('landscape artwork is contained without distortion') && fs.readFileSync(path.join(root,'tests/book-layout-regression.js'),'utf8').includes('PDF renderer creates exactly one PDF page per planned page'));
 
+check('complete book package export is available in the book builder', html.includes('id="makeBookPackage"') && html.includes('Export complete book package (.zip)'));
+check('package export reuses the same preflighted approved interior PDF builder', html.includes('async function buildInteriorForPackage()') && html.includes('doc.output("blob")') && html.includes('let check=runPrintPreflight();if(!check.ok)'));
+check('book package includes details and a publishing checklist', html.includes('Book-Details.txt') && html.includes('PUBLISHING-CHECKLIST.txt'));
+check('cover concept is clearly marked as not print-ready in the package', html.includes('Cover-Concept-NOT-PRINT-READY.png') && html.includes('not a final printer-template cover'));
+check('package instructions explain that publishers usually require extracted separate files', html.includes('Do not upload this ZIP as the manuscript') && html.includes('upload the required files separately'));
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
