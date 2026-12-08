@@ -150,7 +150,7 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-The latest artwork-engine improvement adds Sobel non-maximum suppression to reduce thick, diffuse edge responses and make line placement more precise. Next, add representative image regression checks and tune the detail presets against real photos; do not claim professional or AI-level line-art quality without visual benchmarks. The black-and-white colouring-book redesign follows after reliability and implementation optimisation.
+The artwork engine now lives in `assets/line-art-engine.js`, shared by the browser app and a Node.js regression suite. Synthetic tests cover blank, vertical, horizontal and diagonal patterns, deterministic output, border behaviour and invalid dimensions. Next, benchmark output against representative real photographs and tune the detail presets only after visual review; do not claim professional or AI-level quality without evidence. The black-and-white colouring-book redesign follows after reliability and implementation optimisation.
 
 
 ### Batch conversion cancellation and recovery — 8 December 2026
@@ -226,3 +226,14 @@ The latest artwork-engine improvement adds Sobel non-maximum suppression to redu
 - Live website could not be independently rendered/fetched by the available browser verification route in this audit. The successful Actions run proves the Pages deployment workflow completed for the exact HEAD; it does not prove visual correctness or successful interactions in a real browser.
 - No complete browser/mobile functional test or real-photo line-art benchmark has been run. Syntax, static structure and gradient-direction equivalence tests must not be described as full application QA.
 - Next task: build a real regression-test harness for the line-art engine (synthetic edge patterns and repeatable output checks), then validate with representative user-provided photographs when available. Keep the full visual redesign queued until functional reliability is better established.
+
+
+### Shared line-art engine and synthetic regression suite — 8 December 2026
+
+- Extracted the Sobel gradient and non-maximum-suppression processing into `assets/line-art-engine.js`; the browser app now calls the same shared function exercised by the tests.
+- Added `tests/line-art-regression.js`, a dependency-free Node.js test script.
+- Seven tests passed: uniform image produces no false edges; vertical step edge detected; horizontal step edge detected; diagonal step edge detected; deterministic repeated output; white image borders retained; invalid dimensions rejected.
+- Verified JavaScript syntax with Node.js for both engine and test script. These tests exercise synthetic grayscale patterns; they do not establish photographic quality, browser rendering, speed or mobile memory performance.
+- Re-fetched `index.html`, engine and test files from `main`; confirmed the app loads the shared engine before its inline application script and invokes `CicanLineArt.processGrayscale`. Current main HEAD at implementation time: `5f7f1f09dd64dadb19a8a1db05bf1738cad4b9a9`.
+- Code commits: engine `b688a7506687d7a56007a464281d726d2266efea`; app integration `cf72d9033326e65a8523d5b10142f702fa6d3f36`; regression suite `5f7f1f09dd64dadb19a8a1db05bf1738cad4b9a9`.
+- Next: real-photo visual benchmark and preset tuning. Do not redesign the entire visual system in this cycle.
