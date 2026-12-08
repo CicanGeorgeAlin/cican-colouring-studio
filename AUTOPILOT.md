@@ -8,17 +8,29 @@ Build CICAN Colouring Studio into a polished, public-facing colouring-book creat
 
 When the founder says **Continue**, resume from the first unfinished priority below.
 
-For every cycle:
+For every cycle, use a mandatory two-pass verification gate:
 
-1. Inspect the current main branch and the latest deployment.
-2. Select one coherent improvement with the highest user value.
-3. Implement it directly in the repository.
-4. Check JavaScript syntax, links, responsive layout assumptions and relevant workflows.
-5. Never claim a feature is tested unless it has actually been tested.
-6. Update this file with commits, test results, known limitations and the next task.
-7. Stop and report what changed, what remains, and the next Continue task.
+**Pass A — double-check the previous Continue before starting new work**
 
-Do not redesign working features without a clear reason. Preserve the CICAN name and the product's black, white and lime-accent visual identity. Keep the first version usable without a paid account.
+1. Read the previous cycle's exact code, documentation and asset commit SHAs from this log.
+2. Confirm those commits are ancestors of the current `main` HEAD and inspect the actual changed files at `main`; do not rely on an earlier assistant report.
+3. Confirm the latest GitHub Pages Actions run for the current HEAD SHA. A green run for an older SHA does not prove the latest code is deployed. If the run is queued/in progress, wait and check again; if it fails, fix the deployment before starting another feature.
+4. Compare the deployed version's expected change with the repository source and, where possible, inspect the live website. Record explicitly what could and could not be verified.
+5. If any previous change is missing, cancelled without a later successful deployment, inconsistent, or broken, repair that first. Do not stack new work on top of an unverified cycle.
+
+**Pass B — verify the new Continue before finishing**
+
+6. Select one coherent improvement with the highest user value and implement it directly in the repository.
+7. Test the actual changed code, JavaScript syntax, duplicate IDs, local asset/page references, relevant workflows and regression risks. Do not treat syntax-only checks as feature tests.
+8. Commit code and documentation, then re-fetch the files from `main` and verify their contents and SHAs.
+9. Confirm a successful Pages run for the exact final `main` HEAD SHA. If it is pending, keep checking; if failed, repair and redeploy. Do not call the cycle complete or invite another Continue until the exact HEAD is successfully deployed.
+10. Never claim a feature is tested unless it has actually been tested. Distinguish source checks, automated tests, browser tests and live-site checks.
+11. Update this file with previous-cycle verification, new commits, test results, deployment SHA/run, known limitations and the next task.
+12. Stop and report what changed, what remains, and the next Continue task.
+
+**Non-negotiable:** every user message saying Continue begins with Pass A. The double-check is not optional and cannot be replaced by relying on the previous final response.
+
+Do not redesign working features without a clear reason. Preserve the CICAN name and the approved black-ink-on-white-paper visual direction. Keep the first version usable without a paid account.
 
 ## Visual identity — approved direction
 
@@ -202,3 +214,15 @@ The latest artwork-engine improvement adds Sobel non-maximum suppression to redu
 - At the 3.5-megapixel working-image cap, this reduces these direction/gradient buffers from approximately 28 MB to 3.5 MB, saving approximately 24.5 MB of typed-array storage (decimal units), excluding all other image buffers and browser overhead.
 - Validation: JavaScript syntax parsed successfully; 40,400 gradient vectors compared against the previous direction-bin calculation with zero mismatches; 49 HTML IDs checked with no duplicates.
 - Limitation: this verifies direction-bin equivalence and static syntax, not end-to-end rendering speed, peak browser memory or visual output quality on real devices/photos.
+
+
+### Double-check protocol and current-state re-audit — 8 December 2026
+
+- Founder requested that every future Continue must begin by verifying the previous Continue's changes before any new work. This is now mandatory in the cycle protocol above (Pass A), followed by verification of new work (Pass B).
+- Re-checked the previous cycle's code, README and AUTOPILOT commits on `main`. Current HEAD at the end of this audit: `6ded1c515ccc92e2fc1a72820b07433c0aaa5672`; line-art memory optimisation is present in `index.html`, README and this roadmap.
+- GitHub Pages run `48111741074` completed successfully for exact HEAD `6ded1c515ccc92e2fc1a72820b07433c0aaa5672`. Earlier cancelled runs for intermediate commits were superseded by this successful run.
+- Current source passes JavaScript syntax parsing; 49 HTML IDs have no duplicates; founder portrait asset, privacy page and terms page are present and referenced.
+- Found the visual direction is not yet implemented: `index.html` still contains the dark radial-gradient background, lime support button and dark hero treatment. This conflicts with the approved white-paper / black-ink direction. The complete visual redesign remains outstanding, not completed.
+- Live website could not be independently rendered/fetched by the available browser verification route in this audit. The successful Actions run proves the Pages deployment workflow completed for the exact HEAD; it does not prove visual correctness or successful interactions in a real browser.
+- No complete browser/mobile functional test or real-photo line-art benchmark has been run. Syntax, static structure and gradient-direction equivalence tests must not be described as full application QA.
+- Next task: build a real regression-test harness for the line-art engine (synthetic edge patterns and repeatable output checks), then validate with representative user-provided photographs when available. Keep the full visual redesign queued until functional reliability is better established.
