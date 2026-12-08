@@ -22,14 +22,17 @@ Do not redesign working features without a clear reason. Preserve the CICAN name
 
 ## Visual identity — approved direction
 
-- Make the product feel like a premium illustrated publishing studio, not a generic AI dashboard.
-- Use a distinctive **line-art / engraved illustration** visual language: fine white ink outlines, hand-drawn architectural details, open sketchbook motifs, paper textures used sparingly, and illustrated page previews.
-- Keep the interface predominantly near-black with bright white typography and a restrained lime accent for key actions. Use warm off-white as the canvas colour for actual colouring-page previews.
-- Use original custom line-art illustrations and UI motifs. Do not copy competitors' layouts, artwork, branding, or marketing language.
-- The homepage should tell a visual story: photograph → line-art page → arranged book → publisher-ready package.
-- The founder portrait is an approved brand element only after the founder supplies a photo and explicitly authorises public display. The founder has now supplied a portrait and confirmed public use on 8 December 2026. A detailed black-and-white line-art treatment has been generated, preserving recognisable visible features. The generated image still needs to be added as a repository asset and integrated into the homepage; do not claim this is complete until the asset is committed and the live page is verified. Explain that any image placed on this public static site can be viewed and saved by visitors.
-- Make mobile layout as polished as desktop; test contrast, keyboard use, labels and reduced-motion preferences.
-- Avoid clutter, excessive animation, stock-photo appearance and generic template visuals. Do not introduce subscriptions or payment collection until the product, legal requirements, privacy, security and operating costs have been assessed.
+The founder's latest direction, confirmed 8 December 2026, supersedes the earlier dark-interface direction:
+
+- The website itself should feel like a real colouring book: predominantly clean white / warm-white paper, black ink, crisp outlines and original line-art illustrations.
+- Avoid lime as a dominant interface accent, gradients, glow effects, large filled dark panels and decorative colour. Keep colour out of the core visual language; the product should read as black ink on paper.
+- Use black typography, fine black borders, hand-drawn dividers, sketched icons, outlined buttons and black-and-white illustrated section artwork.
+- Use the same visual language throughout the public website and the working studio, not just in the hero illustration.
+- Keep the interface welcoming and practical for everyone, not designed only around the founder's personal use. Prioritise legibility, accessibility, clear instructions, mobile usability and low-friction workflows.
+- The founder portrait is an approved brand element. It has been committed as `assets/cican-founder-line-art.jpg` and integrated into the homepage; verify its live rendering after deployment.
+- Keep original artwork and UI motifs; do not copy competitors' layouts, artwork, branding or marketing language.
+- Redesign sequence: first finish reliability, functional implementation, privacy/legal readiness and real-device testing; then carry out a coherent site-wide black-and-white line-art redesign and usability refinement.
+- Do not introduce subscriptions or payment collection until product-market fit, legal requirements, privacy, security and operating costs have been assessed.
 
 ## Product principles
 
@@ -137,3 +140,11 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 ## Next action on Continue
 
 The first pass of Priority 1 now includes diagnostics, safer working copies, visible progress feedback and safer batch downloads. Next verify the founder portrait on the deployed site, then validate with representative large images and improve cancellation/recovery. Interim privacy/terms pages are published; dedicated public privacy contact details and legal review remain required before commercial launch.
+
+
+### Design direction confirmed — 8 December 2026
+
+- Founder reviewed the live-site screenshot and clarified that the current dark interface with lime accents is not the desired final visual identity.
+- Approved target: a black-and-white colouring-book aesthetic across the entire website and studio, like black ink on clean paper, with original line-art artwork and outlined UI.
+- This is a public product for everyone, not a founder-only personal tool. Accessibility, ease of use, legibility and mobile usability are core requirements.
+- Sequence: complete reliability and implementation optimisation first; then undertake a coordinated site-wide visual redesign and user-experience improvement.
