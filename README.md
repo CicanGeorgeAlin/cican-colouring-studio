@@ -10,7 +10,7 @@ Website: https://cicangeorgealin.github.io/cican-colouring-studio/
 The first browser-based studio includes:
 
 - Multiple photograph uploads and a local project batch.
-- Browser-side edge-based black-and-white line-art conversion.
+- Automatic browser-side edge-based black-and-white line-art conversion.\n- Original-versus-line-art comparison slider.\n- Local IndexedDB photo storage, organised by project and restored after refresh on the same browser/device.\n- Explicit artwork approval before book assembly.\n- PNG export with embedded DPI metadata matching the selected export resolution.
 - Trim-size and DPI calculations for common book formats.
 - PNG export at the selected pixel dimensions.
 - A non-bleed interior PDF builder with a blank reverse page after each illustration.
