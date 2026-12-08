@@ -91,3 +91,8 @@ Open `index.html` in a modern browser. No build step is required. PDF export loa
 ## Run the structural smoke checks
 
 With Node.js installed, run `node tests/app-smoke.js` from the repository root. This dependency-free check validates the HTML landmark/title, unique IDs, explicit label targets, inline JavaScript syntax, shared-engine load order, local relative references, key recovery/export hooks and core paper-and-ink theme tokens. It is a static smoke test only; it does not simulate browser interactions, IndexedDB, PDF generation, screen readers or mobile performance. The line-art algorithm regression suite remains separate: `node tests/line-art-regression.js`.
+
+
+### Arrange colouring pages before export
+
+In the Artwork gallery, use the up and down arrow controls on each photo card to move that illustration earlier or later in the book. The chosen order is saved locally in the same browser for that project and restored when the project is reopened. The interior PDF follows the visible gallery order, including only finished illustrations you have approved. This order is browser-local and is not synced to another device.
