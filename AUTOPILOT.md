@@ -111,40 +111,41 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 - **Outstanding legal launch requirement:** obtain and publish a dedicated public privacy/contact email and complete controller contact details. Review the notices for GDPR and applicable Irish/EU consumer, copyright and accessibility requirements before commercial launch.
 - Audited the homepage JavaScript after the batch-export fix; syntax parses successfully. Batch download now skips failed canvases and reports images blocked by output-size limits.
 - Repository root contains the expected app and project documentation; the duplicate custom Pages workflow is absent. GitHub Pages built-in deployment remains the only intended deployment route.
-- Founder portrait artwork was committed at `assets/cican-founder-line-art.jpg` and integrated into a responsive homepage founder section with alt text and the credit `Founder · CICAN GEORGE ALIN`. Public-display permission was explicitly confirmed. The integration is committed but still requires live visual verification after deployment.
+- Founder portrait artwork is committed at `assets/cican-founder-line-art.jpg` and integrated into a responsive homepage founder section with alt text and the credit `Founder · CICAN GEORGE ALIN`. Public-display permission was explicitly confirmed. GitHub Pages deployment succeeded for the later roadmap commit; visual verification of the portrait on a real browser is still outstanding.
 
 ### Validation status
 
 - JavaScript syntax checked successfully with the browser script parsed through the JavaScript engine after the progress changes.
 - Previous built-in deployment for the diagnostics milestone completed successfully: Actions run `48103906741` for commit `4789262ff86cbd72a4c3e85ae67accfe77d88013` succeeded.
-- The progress-feedback commit and workflow cleanup require a new built-in deployment confirmation.
+- The built-in Pages workflow succeeded for commit `7eae3ad70870990d2474b33aad030c37f74c7ac4` in run `48107717181`. Subsequent code commits must each be checked for deployment before calling them live.
 - No full mobile/desktop browser interaction test or representative real-photo quality benchmark has yet been completed.
 - Publisher links are sourced from provider pages, but have not all been manually clicked through in a live browser.
-- Founder portrait asset integration remains pending; generated art is not yet committed to the repository or verified on the live page.
+- Founder portrait asset and homepage section are committed. A real-device visual check is still outstanding.
 
-## Priority queue (reordered for visual launch)
+## Priority queue
 
-0. **Founder portrait integration:** add the approved generated portrait image to the repository, place it in a responsive founder section with the editable credit `Founder: CICAN GEORGE ALIN`, add alt text and verify public rendering. Then close the first visual identity milestone.
-1. **Quality and reliability:** first-pass resolution, blur/exposure diagnostics, safer working-copy processing and visible batch progress are implemented. Next test representative high-resolution images on desktop/mobile, tune warnings and add cancellation/recovery for long batches.
-2. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
-3. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
-4. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
-5. **Publisher profiles:** separate profiles for KDP, Lulu, IngramSpark, Bookvault, Mixam and Blurb; current trim, bleed, margins, file and cover requirements; official source links and last-checked dates.
-6. **Print preflight:** PDF page-size inspection, page-count checks, image effective-DPI checks, bleed/safe-area warnings, font and colour-space checks where technically possible. Clearly report checks that cannot be verified in-browser.
-7. **Cover production:** provider-specific cover calculators/templates, correct spine calculations and export formats; no generic cover proof presented as final.
-8. **Learning centre:** step-by-step guides for planning, copyright/permissions, ISBNs, pricing, proof copies, print-on-demand, batch printing, distribution and marketing.
-9. **Marketing studio:** book title, description, keywords, metadata, promotional images and launch checklist.
-10. **Product readiness:** accessibility, privacy policy, terms, support, analytics with consent, performance, security and cross-device testing.
-11. **Future business model:** evaluate optional paid features only after usage and demand are demonstrated. Any subscription system will require secure server-side accounts and payment integration; do not collect payment details in this static GitHub Pages app.
+0. **Quality and reliability:** photo diagnostics, safer working-copy processing, visible progress, guarded batch exports and cancellation/recovery are implemented in first pass. Next test representative high-resolution, portrait, landscape, dark, bright and blurry photos on desktop and mobile; tune warnings, memory use and export reliability.
+1. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
+2. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
+3. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
+4. **Publisher profiles:** separate profiles for KDP, Lulu, IngramSpark, Bookvault, Mixam and Blurb; current trim, bleed, margins, file and cover requirements; official source links and last-checked dates.
+5. **Print preflight:** PDF page-size inspection, page-count checks, image effective-DPI checks, bleed/safe-area warnings, font and colour-space checks where technically possible. Clearly report checks that cannot be verified in-browser.
+6. **Cover production:** provider-specific cover calculators/templates, correct spine calculations and export formats; no generic cover proof presented as final.
+7. **Learning centre:** step-by-step guides for planning, copyright/permissions, ISBNs, pricing, proof copies, print-on-demand, batch printing, distribution and marketing.
+8. **Marketing studio:** book title, description, keywords, metadata, promotional images and launch checklist.
+9. **Product readiness:** accessibility, privacy policy, terms, support, analytics with consent, performance, security and cross-device testing.
+10. **Future business model:** evaluate optional paid features only after usage and demand are demonstrated. Any subscription system will require secure server-side accounts and payment integration; do not collect payment details in this static GitHub Pages app.
 
 ## Next action on Continue
 
-The first pass of Priority 1 now includes diagnostics, safer working copies, visible progress feedback and safer batch downloads. Next verify the founder portrait on the deployed site, then validate with representative large images and improve cancellation/recovery. Interim privacy/terms pages are published; dedicated public privacy contact details and legal review remain required before commercial launch.
+The latest reliability improvement adds a user-cancellable batch conversion loop, per-image error recovery, and a resume path: completed images remain available and unfinished images can be retried. The cancel request takes effect after the currently running image finishes because the pixel-processing loop is synchronous. Next, validate real photos and large exports on actual desktop/mobile browsers; do not claim full processing reliability until those tests are performed. The black-and-white colouring-book redesign follows after the reliability and implementation-optimisation phase.
 
 
-### Design direction confirmed — 8 December 2026
+### Batch conversion cancellation and recovery — 8 December 2026
 
-- Founder reviewed the live-site screenshot and clarified that the current dark interface with lime accents is not the desired final visual identity.
-- Approved target: a black-and-white colouring-book aesthetic across the entire website and studio, like black ink on clean paper, with original line-art artwork and outlined UI.
-- This is a public product for everyone, not a founder-only personal tool. Accessibility, ease of use, legibility and mobile usability are core requirements.
-- Sequence: complete reliability and implementation optimisation first; then undertake a coordinated site-wide visual redesign and user-experience improvement.
+- Code commit: `247ae9574cb8e25fb86e0d8a5465c7cd9cce5920`.
+- Added a Cancel conversion control while batch conversion is running.
+- Cancellation stops before starting the next photograph, preserves completed artwork, and explains how to resume remaining images.
+- Added per-image error handling so one failed image does not abort the remaining batch; failed images remain retryable after adjusting settings.
+- Prevented the post-cancellation preview selection from accidentally starting another conversion.
+- Validation: JavaScript syntax parsed successfully; duplicate HTML IDs check passed. Full browser/device and real-photo tests remain outstanding.
