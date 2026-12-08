@@ -94,6 +94,15 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 - The custom workflow repeatedly uploaded a `github-pages` artifact but then failed to find that artifact during its own deploy step, while the built-in workflow had succeeded on the preceding deployment.
 - Removed the duplicate custom workflow in commit `04394304fce3e14eed6b5e549b679b8b184fbb68`, leaving GitHub Pages built-in deployment as the single deployment path. Verify the next built-in run before calling the issue resolved.
 
+### Compliance and release audit — 8 December 2026
+
+- Added `privacy.html` and `terms.html`, and linked both from the homepage footer. These are interim prototype notices, not legal certification.
+- The privacy notice accurately documents browser-local IndexedDB/localStorage use, no application photo upload to a CICAN server, the jsPDF CDN request, GitHub Pages hosting and third-party links.
+- **Outstanding legal launch requirement:** obtain and publish a dedicated public privacy/contact email and complete controller contact details. Review the notices for GDPR and applicable Irish/EU consumer, copyright and accessibility requirements before commercial launch.
+- Audited the homepage JavaScript after the batch-export fix; syntax parses successfully. Batch download now skips failed canvases and reports images blocked by output-size limits.
+- Repository root contains the expected app and project documentation; the duplicate custom Pages workflow is absent. GitHub Pages built-in deployment remains the only intended deployment route.
+- Founder portrait artwork has been generated and public-display permission confirmed, but the image asset is still not present in the repository. The founder section is therefore not yet live; do not mark it complete.
+
 ### Validation status
 
 - JavaScript syntax checked successfully with the browser script parsed through the JavaScript engine after the progress changes.
@@ -120,4 +129,4 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-The first pass of Priority 1 now includes diagnostics, safer working copies and visible progress feedback. Next verify that the single built-in Pages workflow deploys cleanly, then validate with representative large images and improve cancellation/recovery. Founder portrait artwork exists locally and public-display permission is confirmed, but the generated image binary has not yet been committed into the repository; integration remains pending until that asset can be uploaded and verified on the live site.
+The first pass of Priority 1 now includes diagnostics, safer working copies, visible progress feedback and safer batch downloads. Next complete founder portrait binary upload and homepage integration, then validate with representative large images and improve cancellation/recovery. Interim privacy/terms pages are published; dedicated public privacy contact details and legal review remain required before commercial launch.
