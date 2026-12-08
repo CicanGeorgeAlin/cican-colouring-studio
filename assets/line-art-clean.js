@@ -3,13 +3,13 @@
 function processGrayscaleClean(gray,width,height,options={}){
  if(!gray||gray.length!==width*height||width<5||height<5)throw new Error("Invalid grayscale image dimensions");
  const n=width*height,smoothed=new Float32Array(n),magnitude=new Float32Array(n),direction=new Uint8Array(n),suppressed=new Float32Array(n),out=new Uint8ClampedArray(n);out.fill(255);
- const detail=options.detail||"balanced",rangeSigma=detail==="fine"?46:detail==="bold"?28:38,spatial=[[1,2,1],[2,4,2],[1,2,1]];
+ const detail=options.detail||"balanced",rangeSigma=detail==="fine"?46:detail==="bold"?28:38,spatial=[[1,2,1],[2,4,2],[1,2,1]],rangeWeights=new Float32Array(511);for(let d=-255;d<=255;d++)rangeWeights[d+255]=Math.exp(-(d*d)/(2*rangeSigma*rangeSigma));
  // Edge-preserving 3x3 bilateral smoothing suppresses sensor grain while retaining strong boundaries.
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
   const k=y*width+x,center=gray[k];let sum=0,weight=0;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
    const xx=Math.max(0,Math.min(width-1,x+dx)),yy=Math.max(0,Math.min(height-1,y+dy)),v=gray[yy*width+xx],diff=v-center;
-   const w=spatial[dy+1][dx+1]*Math.exp(-(diff*diff)/(2*rangeSigma*rangeSigma));sum+=v*w;weight+=w;
+   const w=spatial[dy+1][dx+1]*rangeWeights[Math.max(0,Math.min(510,Math.round(diff)+255))];sum+=v*w;weight+=w;
   }
   smoothed[k]=sum/weight;
  }
@@ -31,9 +31,14 @@ function processGrayscaleClean(gray,width,height,options={}){
  for(let k=0;k<n;k++)if(suppressed[k]>=high){state[k]=2;queue[tail++]=k}else if(suppressed[k]>=low)state[k]=1;
  // Hysteresis connects weak contour segments only when they touch a strong contour.
  while(head<tail){const k=queue[head++],x=k%width,y=(k/width)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<1||yy<1||xx>=width-1||yy>=height-1)continue;const q=yy*width+xx;if(state[q]===1){state[q]=2;queue[tail++]=q}}}
- // Remove isolated specks while preserving short details connected to meaningful contours.
- const seen=new Uint8Array(n),component=new Int32Array(n),minSize=detail==="fine"?2:detail==="bold"?5:3;
- for(let k=0;k<n;k++){if(state[k]!==2||seen[k])continue;let count=0,h=0,t=0;component[t++]=k;seen[k]=1;while(h<t){const q=component[h++];count++;const x=q%width,y=(q/width)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<1||yy<1||xx>=width-1||yy>=height-1)continue;const z=yy*width+xx;if(state[z]===2&&!seen[z]){seen[z]=1;component[t++]=z}}}if(count>=minSize)for(let j=0;j<t;j++)out[component[j]]=0}
+ // Reuse the hysteresis queue for component cleanup, avoiding two additional full-frame arrays.
+ const minSize=detail==="fine"?2:detail==="bold"?5:3;
+ for(let k=0;k<n;k++){if(state[k]!==2)continue;let count=0,headComponent=0,tailComponent=0;queue[tailComponent++]=k;state[k]=3;
+  while(headComponent<tailComponent){const q=queue[headComponent++];count++;const x=q%width,y=(q/width)|0;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<1||yy<1||xx>=width-1||yy>=height-1)continue;const z=yy*width+xx;if(state[z]===2){state[z]=3;queue[tailComponent++]=z}}
+  }
+  if(count>=minSize)for(let j=0;j<tailComponent;j++)out[queue[j]]=0;
+ }
  for(let x=0;x<width;x++){out[x]=255;out[(height-1)*width+x]=255}for(let y=0;y<height;y++){out[y*width]=255;out[y*width+width-1]=255}
  return out;
 }
