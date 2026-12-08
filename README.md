@@ -101,3 +101,6 @@ In the Artwork gallery, use the up and down arrow controls on each photo card to
 ### Preview the interior before exporting
 
 Open Book builder and select **Preview book** to inspect the generated interior one page at a time. Previous/Next navigation follows the same sequence as the PDF: title page, copyright page, any additional blank opening pages, each approved finished illustration in gallery order, and a blank reverse page after each illustration. The preview reports the expected PDF page count. It is an on-screen review aid, not a print proof; download and inspect the actual PDF before submission. The four-opening-page option currently adds two blank pages after title and copyright.
+
+
+The interior preview also includes an **All pages at a glance** thumbnail overview. Each thumbnail identifies its page number and type; select one to jump directly to that page. The current page is indicated in the thumbnail list. This overview is generated in the browser from the current approved artwork and opening-page settings.
