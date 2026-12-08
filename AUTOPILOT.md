@@ -193,3 +193,12 @@ The latest artwork-engine improvement adds Sobel non-maximum suppression to redu
 - Privacy and terms notices remain interim drafts. A dedicated public privacy contact email, complete controller contact details and legal review are outstanding before commercial launch.
 - No complete real-device/browser interaction test, representative photo-quality benchmark, or printer-certified PDF preflight has been performed. Do not equate successful GitHub Pages build with full product QA.
 - A direct fetch of the live GitHub Pages URL was not available through the connected verification route during this audit; deployment success is verified from GitHub Actions, not a separate visual browser inspection.
+
+
+### Line-art working-memory optimisation — 8 December 2026
+
+- Code commit: `e7c3e58769a7c1d3b0f280fdaacd12210668e835`.
+- Replaced two full-size Float32 gradient-component buffers with one compact Uint8 direction buffer. Gradient magnitude remains Float32; the four quantised non-maximum-suppression directions are stored as 0–3.
+- At the 3.5-megapixel working-image cap, this reduces these direction/gradient buffers from approximately 28 MB to 3.5 MB, saving approximately 24.5 MB of typed-array storage (decimal units), excluding all other image buffers and browser overhead.
+- Validation: JavaScript syntax parsed successfully; 40,400 gradient vectors compared against the previous direction-bin calculation with zero mismatches; 49 HTML IDs checked with no duplicates.
+- Limitation: this verifies direction-bin equivalence and static syntax, not end-to-end rendering speed, peak browser memory or visual output quality on real devices/photos.
