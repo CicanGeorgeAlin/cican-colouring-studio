@@ -87,3 +87,24 @@ The last two segments may be a distinctive niche because the product's founder a
 - Adobe Firefly image-to-colouring-page feature: https://www.adobe.com/products/firefly/features/ai-drawing-generator/image-to-coloring-page.html
 
 **Research limitation:** competitor feature descriptions are based on their own public marketing pages. We have not performed independent quality benchmarks, tested all export files, or verified all commercial terms. Do not copy their artwork, UI, wording or brand identity.
+
+
+## Additional competitor scan — 8 December 2026
+
+A fresh web scan identified several additional or newly prominent products. This expands the landscape; it does not replace hands-on testing.
+
+| Product | Publicly described offer | Implication for CICAN |
+|---|---|---|
+| BookArc — https://www.bookarc.ai/ | AI colouring-book creation from a written theme, page planning/editing and book-oriented output. | Competes for the complete-book creator workflow, even though its theme-first approach differs from CICAN's own-photo workflow. |
+| CopyDraw — https://copydraw.com/ | On-device photo-to-colouring-page conversion, multiple detail levels, in-app colouring and PDF book creation. | Makes privacy-first local processing and clean detail controls an important comparison point. |
+| Coolorio — https://coolorio.com/ | Photo-to-page conversion with several detail levels, PDF formats and printed-book ordering in selected markets. | Competes on the path from photo to printed book, not only digital exports. |
+| ColorBliss — https://colorbliss.com/ | AI colouring-page creation from prompts and photos, with creator-oriented output. | Adjacent/direct competition for generation quality and styles. |
+| Colorify / Color Pop | Mobile photo-to-colouring and colouring-app experiences described in current app roundups. | Adjacent mobile competition, especially for family use and quick page creation. |
+
+### Updated competitive conclusion
+
+The market is broader than the first snapshot: it includes photo-to-page utilities, personalised multi-page book generators, theme-first AI book builders, on-device mobile converters and services that also arrange printed books. CICAN should not try to win by being another one-click converter. The strongest product direction remains a trustworthy web-based **publishing workspace** with original-photo batches, careful page curation, editable book structure, provider-aware preflight, and practical publishing education. Potential architecture, heritage, tourism and business-book niches remain hypotheses to validate with real creators.
+
+**Additional sources checked:** https://www.bookarc.ai/best-ai-coloring-book-makers ; https://copydraw.com/ ; https://coolorio.com/en/guides/best-photo-to-coloring-page-apps ; https://colorscape.co/ ; https://lineart.ai/.
+
+**Research limitation:** this is public-page desk research, not a hands-on benchmark. Some comparison pages are published by vendors reviewing their own products or competitors; treat their rankings, prices and comparative claims as marketing, not independent evidence. Verify current pricing, terms, privacy and output quality directly before making product decisions.
