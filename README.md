@@ -9,13 +9,27 @@ Website: https://cicangeorgealin.github.io/cican-colouring-studio/
 
 The first browser-based studio includes:
 
+- A public-facing product homepage with a guided creation-to-publishing workflow.
+- A Buy Me a Coffee support link.
+- A curated publisher directory covering KDP, Lulu, IngramSpark, Bookvault, Mixam Ireland and Blurb, with official guidance links.
+
 - Multiple photograph uploads and a local project batch.
-- Automatic browser-side edge-based black-and-white line-art conversion.\n- Original-versus-line-art comparison slider.\n- Local IndexedDB photo storage, organised by project and restored after refresh on the same browser/device.\n- Explicit artwork approval before book assembly.\n- PNG export with embedded DPI metadata matching the selected export resolution.
+- Automatic browser-side edge-based black-and-white line-art conversion.
+- Original-versus-line-art comparison slider.
+- Local IndexedDB photo storage, organised by project and restored after refresh on the same browser/device.
+- Explicit artwork approval before book assembly.
+- PNG export with embedded DPI metadata matching the selected export resolution.
 - Trim-size and DPI calculations for common book formats.
 - PNG export at the selected pixel dimensions.
 - A non-bleed interior PDF builder with a blank reverse page after each illustration.
 - A front/spine/back cover concept proof.
 - No photograph upload to a server; processing runs in the browser.
+
+## Product roadmap and commercial model
+
+CICAN Colouring Studio is being developed as a guided publishing platform, not only an image converter. Planned modules include project management, photo quality checks, improved line-art processing, book layout and preview, publisher-specific export profiles, print preflight, publishing education, and marketing tools.
+
+The initial product is intended to be free to use. Optional support is available through Buy Me a Coffee. Paid subscriptions, cloud storage, accounts, payment processing and premium features are future possibilities only; they are not currently implemented or promised.
 
 ## Important print-production limits
 
