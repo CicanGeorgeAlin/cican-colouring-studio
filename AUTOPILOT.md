@@ -278,3 +278,15 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Code commits: import and PDF recovery `8b0d590931cdf3e7ca300d9f97b02bbd163eeeed`; visible per-image error handling `53c015fdc0acebfd4f91281066d803b8f4c40382`. README commit: `f1709d93f6d8b6e4ed65da869ed2f794e8f9af37`.
 - Regression results cover synthetic grayscale edge patterns only; they do not prove browser upload, IndexedDB, PDF export, real-photo quality or mobile performance. No browser interaction test was performed.
 - Next: verify the exact final Pages deployment. Then browser-test upload/retry/storage/PDF flows and build a representative real-photo benchmark before tuning thresholds.
+
+
+### Static application smoke-test harness — 8 December 2026
+
+- Pass A verified the previous Continue deployment: Pages run `48119220462` completed successfully for the exact `main` HEAD `9249c1b8e83b85da54f7afe2ce3cd5c099a9b917`; build, status-report and deploy jobs all succeeded.
+- Re-fetched `index.html`, `README.md`, `AUTOPILOT.md`, `assets/line-art-engine.js` and `tests/line-art-regression.js` from `main`. Confirmed the previous import/PDF recovery implementation and monochrome paper-and-ink direction are present. The four previous cycle commits (two app changes, README and log) are present at current `main`.
+- Pass B added `tests/app-smoke.js`, a dependency-free Node.js structural smoke test for the HTML title/main landmark, unique IDs, form-label targets, shared-engine script order, inline JavaScript syntax, relative local references, key import/recovery/PDF hooks and paper-and-ink theme tokens.
+- Added README instructions for running both the application smoke test and the separate line-art regression suite.
+- Validation performed in this cycle: the new test script passed `node --check`; the seven existing synthetic line-art regression cases were re-run locally and all passed. Independently re-fetched the app and inspected the structural inputs: 50 IDs, 17 explicit labels, the shared engine loaded before inline application code, and two local asset references. The new smoke test itself was not executed against a complete fresh repository checkout in this environment, so do not claim its eight checks passed.
+- New test commit: `f1b5b2b9b2a3efe18fa4196af8207aadbaec67cf`. README commit: `04d0ec04814152bd2fd280913f446ab850270110`.
+- Limitations: this is static validation, not a browser interaction suite. Live browser rendering, upload/retry, IndexedDB restore, actual PDF export, real-photo quality and physical mobile testing remain outstanding.
+- Next: verify this cycle's final exact-HEAD Pages deployment, then obtain a browser-based test route or a reproducible local browser test setup before claiming end-to-end feature coverage.
