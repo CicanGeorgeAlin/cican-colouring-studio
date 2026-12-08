@@ -109,3 +109,8 @@ The interior preview also includes an **All pages at a glance** thumbnail overvi
 ### Print-readiness preflight
 
 Before building an interior PDF, use **Check print readiness** to review basic studio checks: approved artwork availability and dimensions, browser-processing limits, non-bleed PDF support, custom trim bounds, low estimated source detail, crop settings, missing approvals, and title/author fields. Blocking issues prevent PDF export; warnings ask the creator to inspect or correct the project. This is a local, rule-based assistant—not a publisher-specific certification or guarantee of acceptance. Always check the selected printer's current template and requirements.
+
+
+### Automated print-preflight regression tests
+
+The rule-based preflight checks live in `assets/print-preflight.js`, separate from the page interface so they can be tested independently. Run `node tests/print-preflight-regression.js` to exercise valid projects, missing approvals, unsupported bleed, stale artwork dimensions, low source resolution, crop warnings, unapproved pages, custom trim bounds, unsafe raster dimensions and missing dimension data. These are unit-level rule tests; they do not generate or inspect a PDF and do not replace browser or publisher testing.
