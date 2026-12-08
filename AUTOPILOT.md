@@ -395,3 +395,14 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Updated structural smoke checks and README. These mock tests validate calls and ordering, not binary PDF output or browser download behaviour.
 - Commits: app integration `7af05fb55558c9bc8db6df3bb495dcf493606378`; shared renderer `ffb0fa6d188300bc44cf9cb0f109e376b1ff3f11`; mock tests `1b95bbafe1aa6b23c3e2eacc65e8575433ea5a83`; further docs and smoke changes to follow.
 - Tests and deployment verification pending.
+
+
+### Final verification — PDF renderer cycle
+
+- Re-fetched final app, book-layout module, layout tests, smoke suite, README, AUTOPILOT, preflight module/tests and line-art module/tests from `main`.
+- Final source checks: app inline JavaScript parses; 60 HTML IDs and no duplicates; line-art, preflight and book-layout modules are three independent script tags; preview calls shared page planner; PDF calls shared page planner and shared `renderPdfPages` renderer.
+- Executed 13 book-layout/PDF mock scenarios successfully: 8 page/geometry cases plus 5 mock-renderer cases for page count/addPage calls, image ordering and blank reverse pages, title/copyright content, landscape orientation and missing-canvas rejection.
+- Executed 11 print-preflight scenarios and 7 line-art scenarios successfully.
+- The 29 structural smoke assertions are present; the smoke file was syntax-parsed and its source was inspected, but the complete smoke program was not run against a full local repository checkout.
+- Mock PDF tests do not produce or inspect a real PDF file. No browser UI, CDN loading, download, or print-provider acceptance test was performed. Real-device PDF validation remains outstanding.
+- Final deployment SHA/run to be recorded once Pages reports success for the exact final commit.
