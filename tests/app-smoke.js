@@ -45,6 +45,9 @@ const enginePath = path.join(root, 'assets', 'line-art-engine.js');
 check('shared line-art engine exports the expected processing API', fs.existsSync(enginePath) && /CicanLineArt/.test(fs.readFileSync(enginePath, 'utf8')) && /processGrayscale/.test(fs.readFileSync(enginePath, 'utf8')));
 check('import, recovery and PDF export paths remain present', /processingError/.test(html) && /jsPDF/.test(html) && /addFiles/.test(html));
 check('approved paper-and-ink visual direction remains present', /color-scheme:\s*light/i.test(html) && /#[fF]{3}(?:fff)?\b/.test(html) && !/radial-gradient\([^)]*#0[0-9a-f]{5}/i.test(html));
+check('artwork cards expose accessible earlier/later page controls', /Move earlier in book/.test(html) && /Move later in book/.test(html) && /aria-label","Move "/.test(html));
+check('page order is saved per project and restored from local storage', /function saveProjectOrder\(\)/.test(html) && /cican-project-order:/.test(html) && /projectRecords\.sort/.test(html));
+check('interior PDF preserves the visible artwork gallery order', /let ready=items\.filter\(x=>x\.done&&x\.approved\)/.test(html) && /PDF follows the order shown in your artwork gallery/.test(html));
 
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
