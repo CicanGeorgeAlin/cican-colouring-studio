@@ -69,20 +69,27 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 - Founder supplied a portrait and explicitly authorised public display on the CICAN Colouring Studio website.
 - Generated a high-contrast black-and-white engraved line-art treatment with the founder credit.
-- **Repository integration remains outstanding:** the generated image has not yet been committed into `assets/`, and the homepage has not yet been updated to display it. Treat this as pending until the actual image file is present in GitHub and verified on the live site.
+- **Repository integration remains outstanding:** the generated image has not yet been committed into `assets/`, and the homepage has not yet been updated to display it. The available GitHub write connection currently supports text/blob payloads but no direct handoff from the generated image attachment; do not claim integration until the binary asset is actually committed and the live page is verified.
+
+### Photo diagnostics cycle — first pass implemented
+
+- Added advisory photo checks for likely blur, extreme dark/bright exposure and estimated source resolution against the selected DPI and trim settings.
+- Added per-photo warnings and a collection-level quality summary.
+- Kept originals unchanged in IndexedDB; line-art edge analysis now uses a reduced working copy capped at approximately 3.5 megapixels to reduce peak memory use.
+- Added a browser output-size guard for very large output canvases and safe handling in preview and batch export.
+- These are heuristic warnings, not professional image-quality certification. High-resolution exports may still be limited by device memory and browser canvas limits.
 
 ### Validation status
 
-- JavaScript syntax checked successfully after the homepage and directory changes.
+- JavaScript syntax checked successfully after the photo diagnostics changes.
+- The latest Actions run must be checked for deployment status; no full mobile/desktop browser interaction test has yet been completed.
 - Publisher links are sourced from provider pages, but have not all been manually clicked through in a live browser.
-- GitHub Pages deployment for the latest commits is pending/waiting at the time of this update.
-- A full mobile/desktop browser interaction test has not yet been completed.
-- The live site has not yet been confirmed against the latest commit.
+- Founder portrait asset integration remains pending; generated art is not yet committed to the repository or verified on the live page.
 
 ## Priority queue (reordered for visual launch)
 
 0. **Founder portrait integration:** add the approved generated portrait image to the repository, place it in a responsive founder section with the editable credit `Founder: CICAN GEORGE ALIN`, add alt text and verify public rendering. Then close the first visual identity milestone.
-1. **Quality and reliability:** add photo quality diagnostics (resolution, blur/exposure warnings), safe image downscaling/tiling and progress feedback to avoid browser freezes.
+1. **Quality and reliability:** first-pass resolution, blur/exposure diagnostics and safer working-copy processing are implemented. Next improve progress feedback, test real high-resolution images on desktop/mobile, and tune warnings against representative photos.
 2. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
 3. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
 4. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
@@ -96,4 +103,4 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-Priority 0 first-pass visual identity is implemented. Founder portrait artwork is generated and public-display permission is confirmed, but the image asset and homepage integration are still pending. Complete that integration first; then begin Priority 1: photo quality diagnostics and safer high-resolution processing.
+Priority 1 first-pass photo diagnostics and safer working-copy processing are implemented. Next add clear progress feedback and run representative image tests, while resolving the founder portrait binary-asset integration. The portrait must not be presented as deployed until its image is committed and verified on the live site.
