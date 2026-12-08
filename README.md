@@ -86,3 +86,8 @@ Open `index.html` in a modern browser. No build step is required. PDF export loa
 6. Automated project catalogue and batch management.
 
 **Studio principle:** original photographs remain separate and unchanged; every exported file must be checked against the selected publisher's current specifications before it is described as print-ready.
+
+
+## Run the structural smoke checks
+
+With Node.js installed, run `node tests/app-smoke.js` from the repository root. This dependency-free check validates the HTML landmark/title, unique IDs, explicit label targets, inline JavaScript syntax, shared-engine load order, local relative references, key recovery/export hooks and core paper-and-ink theme tokens. It is a static smoke test only; it does not simulate browser interactions, IndexedDB, PDF generation, screen readers or mobile performance. The line-art algorithm regression suite remains separate: `node tests/line-art-regression.js`.
