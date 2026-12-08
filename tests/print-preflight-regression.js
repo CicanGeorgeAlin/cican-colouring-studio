@@ -15,4 +15,5 @@ run("crop mode creates a review warning",{...base,fit:"cover"},{ok:true,warnings
 run("finished unapproved artwork is counted but excluded",{...base,items:[artwork(),{done:true,approved:false,canvas:{width:2550,height:3300}}]},{ok:true,notes:["1 finished illustration(s) are not approved and will be excluded from the PDF." ]});
 run("invalid custom trim blocks export",{...base,trim:"custom",customWidth:21,customHeight:11},{ok:false,issues:["Custom trim width and height must each be between 1 and 20 inches."]});
 run("unsafe raster dimensions block export",{...base,dimensions:{...dims,pw:5000,ph:5000},items:[{...artwork(),canvas:{width:5000,height:5000}}]},{ok:false,issues:["Selected output exceeds the studio processing limit (12 million pixels or 16,384 pixels per side)."]});
+run("missing dimension data blocks export without crashing",{...base,dimensions:null},{ok:false,issues:["Selected output exceeds the studio processing limit (12 million pixels or 16,384 pixels per side)."]});
 const summary=preflight.evaluate(base);assert.equal(summary.pageCount,4);assert.equal(summary.approvedCount,1);console.log("PASS expected page count and approved count");
