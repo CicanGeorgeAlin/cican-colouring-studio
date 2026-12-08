@@ -51,6 +51,8 @@ check('interior PDF preserves the visible artwork gallery order', html.includes(
 check('book preview builds the same approved-artwork page sequence as the PDF', html.includes('function buildBookPreview()') && html.includes('bookPreviewPages.push({type:"artwork"') && html.includes('bookPreviewPages.push({type:"reverse"'));
 check('book preview provides accessible previous and next page navigation', /id="bookPrev"/.test(html) && /id="bookNext"/.test(html) && /aria-live="polite"/.test(html));
 check('four-page opening option accurately identifies its two blank pages', /4 · Title, copyright and 2 blank pages/.test(html));
+check('book preview creates a thumbnail for every page with direct page navigation', html.includes('function renderBookThumbnails()') && html.includes('bookThumbnailGrid') && html.includes('button.onclick=()=>{bookPreviewIndex=index;renderBookPreviewPage()}'));
+check('selected thumbnail reflects the current page accessibly', html.includes('aria-current', 'page') && html.includes('Go to page '));
 
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
