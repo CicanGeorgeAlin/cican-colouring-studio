@@ -32,6 +32,7 @@ const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
 const externalEngineIndex = scriptTags.findIndex(match => /src=["']\.\/assets\/line-art-engine\.js["']/.test(match[1]));
 const inlineScripts = scriptTags.filter(match => !/\bsrc=/.test(match[1]) && match[2].trim());
 check('shared line-art engine is loaded before inline application code', externalEngineIndex >= 0 && scriptTags.findIndex(match => !/\bsrc=/.test(match[1]) && match[2].trim()) > externalEngineIndex);
+check("experimental clean line-art engine loads before app and exposes its selector", /src=["\']\.\/assets\/line-art-clean\.js["\']/.test(html) && html.indexOf("./assets/line-art-clean.js") < html.indexOf("<script>") && /id="method"/.test(html) && /CicanCleanLineArt\.processGrayscaleClean/.test(html));
 let syntaxOK = inlineScripts.length > 0;
 for (const script of inlineScripts) {
   try { new vm.Script(script[2], { filename: 'index.html inline script' }); }
