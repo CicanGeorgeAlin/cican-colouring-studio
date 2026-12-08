@@ -58,6 +58,8 @@ check('print preflight reports blocking issues, warnings and page dimensions', h
 check('PDF export runs preflight and stops on blocking issues', html.includes('let preflight=runPrintPreflight();if(!preflight.ok)'));
 check('preflight checks approved artwork dimensions and low source resolution', html.includes('x.canvas.width!==d.pw||x.canvas.height!==d.ph') && html.includes('effectiveDpi||0)<300'));
 check('preflight flags unsupported bleed and custom trim limits', html.includes('current interior PDF builder is non-bleed only') && html.includes('cw<1||cw>20||ch<1||ch>20'));
+check('print preflight rules load as a separate shared module before the app', html.includes('./assets/print-preflight.js') && html.includes('CicanPrintPreflight.evaluate('));
+check('print preflight regression suite covers independent scenarios', require('fs').readFileSync(path.join(root,'tests/print-preflight-regression.js'),'utf8').includes('unsafe raster dimensions block export'));
 
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
