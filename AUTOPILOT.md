@@ -124,7 +124,7 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Priority queue
 
-0. **Quality and reliability:** photo diagnostics, safer working-copy processing, visible progress, guarded batch exports, cancellation/recovery and settings-change recalculation are implemented in first pass. Changing trim size, DPI, bleed or artwork fit now recalculates source-quality warnings and line-art previews, and clears approvals so altered artwork must be reviewed again. Next test representative high-resolution, portrait, landscape, dark, bright and blurry photos on desktop and mobile; tune warnings, memory use and export reliability.
+0. **Quality and reliability:** photo diagnostics, safer working-copy processing, visible progress, guarded batch exports, cancellation/recovery, settings-change recalculation and conservative canvas-size limits are implemented in first pass. Changing trim size, DPI, bleed or artwork fit now recalculates source-quality warnings and line-art previews, and clears approvals so altered artwork must be reviewed again. Next test representative high-resolution, portrait, landscape, dark, bright and blurry photos on desktop and mobile; tune warnings, memory use and export reliability.
 1. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
 2. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
 3. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
@@ -159,3 +159,13 @@ The latest reliability improvement adds a user-cancellable batch conversion loop
 - Clears previous approvals after a print-setting change so the user must inspect and approve the newly generated output.
 - Per-image failures are caught and surfaced without preventing other photos from refreshing.
 - Validation: JavaScript syntax parsed successfully; 49 HTML IDs checked with no duplicates. This is static validation, not a substitute for browser/device tests.
+
+
+### Mobile canvas memory guardrails — 8 December 2026
+
+- Code commit: `4edc154392a802241c07b77e67a7ffc2a6223c98`.
+- Reduced the maximum generated output canvas from 24 million to 12 million pixels and added a 16,384-pixel maximum for either side, preventing extreme custom dimensions from reaching canvas allocation.
+- Custom trim width and height are bounded to 1–20 inches in the calculation path, matching the input guidance; output dimensions now use grouped number formatting for readability.
+- Static runtime test: standard US Letter at 300 DPI produced 2550 × 3300 pixels; a 20 × 20 inch output at 600 DPI was rejected before canvas allocation with a clear recovery message.
+- JavaScript syntax parsed successfully; 49 HTML IDs checked with no duplicates.
+- Limitation: this is a conservative safety guard, not a measured device-memory guarantee. Actual mobile/desktop testing with real images is still required.
