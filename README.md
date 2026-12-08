@@ -16,7 +16,7 @@ The first browser-based studio includes:
 - A curated publisher directory covering KDP, Lulu, IngramSpark, Bookvault, Mixam Ireland and Blurb, with official guidance links.
 
 - Multiple photograph uploads and a local project batch.
-- Advisory photo diagnostics for likely blur, extreme exposure and estimated source resolution at the selected print settings.
+- Advisory photo diagnostics for likely blur, extreme exposure and estimated source resolution at the selected print settings; diagnostics and previews recalculate when print settings change, and changed artwork must be approved again.
 - Reduced-resolution working copies for edge analysis to limit memory use, while retaining the original photo locally unchanged.
 - Browser canvas-size guardrails for unusually large output settings.
 - Cancellable batch conversion with per-image error recovery; completed images remain available and unfinished images can be retried.
