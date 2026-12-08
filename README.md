@@ -114,3 +114,6 @@ Before building an interior PDF, use **Check print readiness** to review basic s
 ### Automated print-preflight regression tests
 
 The rule-based preflight checks live in `assets/print-preflight.js`, separate from the page interface so they can be tested independently. Run `node tests/print-preflight-regression.js` to exercise valid projects, missing approvals, unsupported bleed, stale artwork dimensions, low source resolution, crop warnings, unapproved pages, custom trim bounds, unsafe raster dimensions and missing dimension data. These are unit-level rule tests; they do not generate or inspect a PDF and do not replace browser or publisher testing.
+
+
+The app's structural smoke checks also verify that the standalone preflight module is loaded before the app and that the browser UI calls the shared evaluator. The independent preflight scenario suite is separate from the broader structural smoke suite.
