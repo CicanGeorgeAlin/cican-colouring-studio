@@ -125,7 +125,7 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 ## Priority queue
 
 0. **Quality and reliability:** photo diagnostics, safer working-copy processing, visible progress, guarded batch exports, cancellation/recovery, settings-change recalculation and conservative canvas-size limits are implemented in first pass. Changing trim size, DPI, bleed or artwork fit now recalculates source-quality warnings and line-art previews, and clears approvals so altered artwork must be reviewed again. Next test representative high-resolution, portrait, landscape, dark, bright and blurry photos on desktop and mobile; tune warnings, memory use and export reliability.
-1. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
+1. **Artwork engine:** first-pass Sobel non-maximum suppression now thins and localises detected edges; continue validating on real photographs, especially architecture, fine textures and portraits, then tune the presets. Existing clean/balanced/fine/bold controls must be tested for actual visual differences.
 2. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
 3. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
 4. **Publisher profiles:** separate profiles for KDP, Lulu, IngramSpark, Bookvault, Mixam and Blurb; current trim, bleed, margins, file and cover requirements; official source links and last-checked dates.
@@ -138,7 +138,7 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-The latest reliability improvement adds a user-cancellable batch conversion loop, per-image error recovery, and a resume path: completed images remain available and unfinished images can be retried. The cancel request takes effect after the currently running image finishes because the pixel-processing loop is synchronous. Next, validate real photos and large exports on actual desktop/mobile browsers; do not claim full processing reliability until those tests are performed. The black-and-white colouring-book redesign follows after the reliability and implementation-optimisation phase.
+The latest artwork-engine improvement adds Sobel non-maximum suppression to reduce thick, diffuse edge responses and make line placement more precise. Next, add representative image regression checks and tune the detail presets against real photos; do not claim professional or AI-level line-art quality without visual benchmarks. The black-and-white colouring-book redesign follows after reliability and implementation optimisation.
 
 
 ### Batch conversion cancellation and recovery — 8 December 2026
@@ -169,3 +169,12 @@ The latest reliability improvement adds a user-cancellable batch conversion loop
 - Static runtime test: standard US Letter at 300 DPI produced 2550 × 3300 pixels; a 20 × 20 inch output at 600 DPI was rejected before canvas allocation with a clear recovery message.
 - JavaScript syntax parsed successfully; 49 HTML IDs checked with no duplicates.
 - Limitation: this is a conservative safety guard, not a measured device-memory guarantee. Actual mobile/desktop testing with real images is still required.
+
+
+### Line-art edge refinement — 8 December 2026
+
+- Code commit: `a83368a6792fdb5bc17ca8d24ffe25a45d8a6651`.
+- Replaced direct Sobel magnitude painting with a two-pass gradient calculation and non-maximum suppression. The second pass keeps local gradient maxima along the edge direction, reducing broad/thick edge responses and improving line localisation.
+- Retuned the existing fine, balanced and bold threshold levels slightly to retain more detail in fine mode while suppressing more texture in bold mode.
+- Validation: JavaScript syntax parsed successfully; 49 HTML IDs checked with no duplicates.
+- Limitation: this is a classical image-processing refinement, not AI restoration or a guarantee of better results on every image. No visual browser regression suite or real-photo benchmark has yet been run; inspect outputs before treating this as a quality win.
