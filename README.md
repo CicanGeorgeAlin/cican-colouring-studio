@@ -60,6 +60,10 @@ This is an initial production prototype, not a certified KDP or Lulu preflight e
 - Verify margins, gutter, bleed, PDF page boxes, image resolution and all current submission rules in the publisher's previewer.
 - The first line-art converter uses local image edge processing. It is not a cloud AI illustration service.
 
+## Visual direction
+
+The current studio interface uses a warm-white paper background, black ink typography and outlined controls/cards. The visual system is designed to feel like a clean colouring-book page and adapts to mobile screens.
+
 ## Run locally
 
 Open `index.html` in a modern browser. No build step is required. PDF export loads jsPDF from a CDN and therefore requires an internet connection for that feature.
