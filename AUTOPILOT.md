@@ -408,3 +408,12 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Final deployment SHA/run to be recorded once Pages reports success for the exact final commit.
 
 - Deployment completed successfully: GitHub Pages run `48134854331` for exact final application/test commit `e7babdfa13c846583729d5146ee24773bb770160`.
+
+
+## Continue — book preview runtime bug fix
+
+- Pass A verified previous Pages run `48135045995` succeeded for exact previous HEAD `942c3a73df5a3ef46d6d3df19d1a09e2a8438b2c`. Re-fetched all app modules, tests and docs; confirmed prior shared PDF renderer and test coverage.
+- While reviewing the actual preview/export event handlers, found a runtime bug: `buildBookPreview()` used `front` in its summary without declaring it. This would throw when the preview button was clicked after the page plan was created.
+- Fixed by reading the opening-page selector into a local `front` variable before building the plan and composing the summary. Added a structural smoke assertion to catch the missing declaration.
+- Next validation: parse app/smoke JS, run layout/preflight/line-art regression suites, verify no duplicate IDs, re-fetch final files, and confirm Pages deployment for the exact final commit.
+- Browser interaction still needs to confirm the preview button and actual PDF download in a real browser.
