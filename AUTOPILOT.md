@@ -358,3 +358,6 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 
 
 - Refined the structural app smoke tests after extracting the module: assertions now inspect the shared preflight module rather than expecting rule strings to remain embedded in `index.html`. Confirmed the module load order and UI integration are also checked. Smoke-test update commit: `8ba262311864b63d06cf8aa9810c7eb70193f983`. README clarification: `6f5286d451242d4590490e35c52107a869d02fe1`.
+
+
+- Final fetched-main verification: inline app JS, preflight module, preflight regression script and structural smoke script all parse. HTML has 60 unique IDs and five local references. Preflight module is loaded before inline app code; PDF export calls preflight and blocks on failed checks. The independent preflight suite was executed against the fetched module/test logic locally: all 10 named scenarios plus page-count/approved-count assertions passed (11 passes). The broader app smoke suite was syntax-checked and contains 25 structural assertions; it was not executed as a complete repository checkout. Browser interaction, PDF generation/inspection, live rendering and publisher comparison remain untested.
