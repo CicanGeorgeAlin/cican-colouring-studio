@@ -265,3 +265,16 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Code commits: accessibility markup `6c2c8fb665a8452a629c64a8226d08e9aa4bdd59`; initial hidden state `8f2319a1aac6ef76c2161acdaad75f061752dcee`; final monochrome inline link cleanup `3f49876f7ddac253f5e7f1b612e4ccf7188ecae0`. README commit: `aa647ee6d5ee82a6ea4d751b6e81f3389683e2fb`.
 - Limitations: no physical keyboard, screen reader, mobile browser or full visual regression test was run. This is a baseline accessibility improvement, not a compliance certification.
 - Next: verify successful Pages deployment for the final exact HEAD, then prioritize browser-based interaction checks and representative photo-quality benchmarks.
+
+
+### Image import and export recovery — 8 December 2026
+
+- Pass A verified the previous cycle's Pages deployment run `48118721309` succeeded for exact HEAD `b56c5d61fd6b4549ff1dc39fce4f29087e1ee78f`. Re-fetched the app, engine, regression tests, README and autopilot log from `main`; confirmed paper-and-ink design and accessibility baseline are still present.
+- Re-ran the exact checked-in seven-case line-art regression suite under Node.js: all seven tests passed.
+- Pass B hardened multi-photo import. Each file now has its own error boundary; unreadable or unprocessable files are reported and skipped while later files continue. A failed item already added to the gallery receives a visible processing error. The file picker resets after a batch, allowing the same selection to be retried.
+- Project restoration failures now produce an explanatory message in the studio status area instead of only a console warning.
+- PDF export now reports a clear connection/library-loading message if its external jsPDF dependency cannot load or initialise. Approved artwork remains in the current browser session.
+- Static checks after the code change: inline application JavaScript parses in V8; 50 unique HTML IDs; 17 labels with all targets present; no duplicate IDs.
+- Code commits: import and PDF recovery `8b0d590931cdf3e7ca300d9f97b02bbd163eeeed`; visible per-image error handling `53c015fdc0acebfd4f91281066d803b8f4c40382`. README commit: `f1709d93f6d8b6e4ed65da869ed2f794e8f9af37`.
+- Regression results cover synthetic grayscale edge patterns only; they do not prove browser upload, IndexedDB, PDF export, real-photo quality or mobile performance. No browser interaction test was performed.
+- Next: verify the exact final Pages deployment. Then browser-test upload/retry/storage/PDF flows and build a representative real-photo benchmark before tuning thresholds.
