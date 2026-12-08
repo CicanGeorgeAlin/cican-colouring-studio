@@ -19,6 +19,7 @@ The first browser-based studio includes:
 - Advisory photo diagnostics for likely blur, extreme exposure and estimated source resolution at the selected print settings.
 - Reduced-resolution working copies for edge analysis to limit memory use, while retaining the original photo locally unchanged.
 - Browser canvas-size guardrails for unusually large output settings.
+- Cancellable batch conversion with per-image error recovery; completed images remain available and unfinished images can be retried.
 - Automatic browser-side edge-based black-and-white line-art conversion.
 - Original-versus-line-art comparison slider.
 - Local IndexedDB photo storage, organised by project and restored after refresh on the same browser/device.
@@ -29,6 +30,10 @@ The first browser-based studio includes:
 - A non-bleed interior PDF builder with a blank reverse page after each illustration.
 - A front/spine/back cover concept proof.
 - No photograph upload to a server; processing runs in the browser.
+
+## Visual direction
+
+The approved next design stage is a complete black-and-white colouring-book aesthetic: white or warm-white paper backgrounds, black ink typography and outlines, original hand-drawn illustrations, and simple outlined controls. This redesign is planned after the current reliability and implementation-validation work; the current live interface has not yet been fully redesigned.
 
 ## Product roadmap and commercial model
 
