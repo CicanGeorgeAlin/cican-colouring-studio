@@ -122,3 +122,10 @@ The app's structural smoke checks also verify that the standalone preflight modu
 ### Shared book layout and page geometry
 
 The interior preview and PDF export use the same planner in `assets/book-layout.js` for opening pages, approved illustrations in gallery order, and blank reverse pages. The planner also calculates centred contain-fit image placement inside a quarter-inch margin and provides the PDF page renderer used by the app. Run `node tests/book-layout-regression.js` for deterministic page-sequence, geometry and mocked PDF-call tests. The mock verifies page creation, text, image order and blank reverse pages, but it does not create or inspect a real PDF file or certify printer acceptance.
+
+
+### Experimental clean illustration engine
+
+The optional **Clean illustration · experimental** method is a separate browser-side pipeline in `assets/line-art-clean.js`. It applies a small edge-preserving bilateral smoothing pass, non-maximum-suppressed gradients, adaptive percentile thresholds, contour hysteresis and small-component cleanup, then produces pure black-and-white pixels. It is not semantic/AI illustration: it cannot understand objects, reconstruct obscured detail or guarantee closed colouring regions. It uses a lower 1.5-million-pixel working-copy cap to limit mobile processing cost. The existing classic method remains available and unchanged. Compare both methods on the same photographs and inspect at actual print size before approving; the new method is experimental and has not yet been validated on a real device or printed proof.
+
+Run `node tests/line-art-clean-regression.js` for the experimental engine's synthetic regression cases.
