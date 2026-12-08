@@ -417,3 +417,14 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Fixed by reading the opening-page selector into a local `front` variable before building the plan and composing the summary. Added a structural smoke assertion to catch the missing declaration.
 - Next validation: parse app/smoke JS, run layout/preflight/line-art regression suites, verify no duplicate IDs, re-fetch final files, and confirm Pages deployment for the exact final commit.
 - Browser interaction still needs to confirm the preview button and actual PDF download in a real browser.
+
+
+### Final verification — preview runtime fix
+
+- Re-fetched final app, book-layout module/tests, structural smoke suite, README, AUTOPILOT, preflight module/tests and line-art module/tests.
+- Found and fixed an actual runtime defect in the book preview: opening-page count variable `front` was referenced without declaration in the summary. It is now captured from the selected opening-page control before planning and display.
+- Added a structural smoke assertion for this exact regression. Adjusted its implementation to inspect the function body rather than using a fragile regex that stopped at nested blocks.
+- App inline JavaScript parses; 60 IDs are unique; preview function contains the opening-page variable and the structural guard is present.
+- Re-ran 11 print-preflight and 7 line-art regression scenarios; all 18 passed. Re-ran the 12 principal book-layout/PDF mock assertions in the prior verification call; all passed. The checked-in book-layout suite contains 13 scenarios.
+- Structural smoke suite contains 30 assertions but has not been run as a complete local repository checkout. Browser interactions and real PDF generation remain untested.
+- Final Pages deployment for the exact final commit to be confirmed after Actions completes.
