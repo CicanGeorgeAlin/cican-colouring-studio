@@ -251,3 +251,17 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Code commit: `7949424fb2b45d4fa33e97e4c8eff0547d2f5a37`. README commit: `bee0cf3037a59ac507fe93786ea75e202219d599`.
 - Limitations: this cycle did not run a real browser visual/interaction test or inspect the page on a physical phone. The app's inline JavaScript was not changed; the standalone engine and regression script passed Node checks. Do not claim full app QA or visual browser confirmation.
 - Next: verify this cycle's exact-HEAD Pages deployment, then check live mobile appearance and refine spacing/contrast only where a real browser test supports it.
+
+
+### Keyboard and form accessibility baseline — 8 December 2026
+
+- Pass A confirmed the previous redesign deployment: Pages run `48114166300` succeeded for exact HEAD `3189030dc4249f44db4e38f013edbdb40f05ca15`; build, deploy and status jobs were successful.
+- Re-fetched `index.html`, `AUTOPILOT.md`, `README.md`, shared line-art engine and regression test from `main`. Confirmed the paper-and-ink redesign and previous cycle documentation are present.
+- Re-ran the checked-in line-art regression suite with Node.js: all seven synthetic tests passed.
+- Pass B added a keyboard-accessible skip-to-studio link, a main landmark target, a labelled studio-section navigation landmark, control-to-section relationships, and programmatic current-section state when switching views.
+- Added explicit `for` associations to 17 form labels and accessible naming for the hidden image picker. Added initial HTML hidden state to inactive views so they are not exposed as visible content before navigation.
+- Replaced remaining inline lime link accents with black ink to maintain the approved monochrome identity.
+- Static checks on the final app source: inline application JavaScript parses in V8; 50 unique HTML IDs with no duplicates; all 17 label targets exist; all five navigation buttons have matching section targets; skip link and main target exist; inactive views have initial hidden state; no lime palette values remain.
+- Code commits: accessibility markup `6c2c8fb665a8452a629c64a8226d08e9aa4bdd59`; initial hidden state `8f2319a1aac6ef76c2161acdaad75f061752dcee`; final monochrome inline link cleanup `3f49876f7ddac253f5e7f1b612e4ccf7188ecae0`. README commit: `aa647ee6d5ee82a6ea4d751b6e81f3389683e2fb`.
+- Limitations: no physical keyboard, screen reader, mobile browser or full visual regression test was run. This is a baseline accessibility improvement, not a compliance certification.
+- Next: verify successful Pages deployment for the final exact HEAD, then prioritize browser-based interaction checks and representative photo-quality benchmarks.
