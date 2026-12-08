@@ -80,18 +80,25 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 - Added a browser output-size guard for very large output canvases and safe handling in preview and batch export.
 - These are heuristic warnings, not professional image-quality certification. High-resolution exports may still be limited by device memory and browser canvas limits.
 
+### Processing feedback cycle — first pass implemented
+
+- Added an accessible live status message and progress bar for multi-photo uploads and batch conversion.
+- Conversion now yields to the browser between photographs so progress updates can paint instead of waiting until the entire batch finishes.
+- Added per-file progress messaging and a completion reminder to review quality warnings and approve artwork deliberately.
+- Code commit: `f1c11f9c08dd6111540d4b0f81d426a40652cef1`.
+
 ### Validation status
 
-- JavaScript syntax checked successfully with the browser script parsed through the JavaScript engine after the diagnostics and oversized-output safeguards.
-- GitHub Actions run `48103853440` for the latest commit is queued/waiting; deployment is not yet confirmed.
-- No full mobile/desktop browser interaction test or real-photo quality benchmark has yet been completed.
+- JavaScript syntax checked successfully with the browser script parsed through the JavaScript engine after the progress changes.
+- Previous deployment for the diagnostics milestone completed successfully: Actions run `48103906741` for commit `4789262ff86cbd72a4c3e85ae67accfe77d88013` succeeded. The new progress-feedback commit is awaiting its own deployment confirmation.
+- No full mobile/desktop browser interaction test or representative real-photo quality benchmark has yet been completed.
 - Publisher links are sourced from provider pages, but have not all been manually clicked through in a live browser.
 - Founder portrait asset integration remains pending; generated art is not yet committed to the repository or verified on the live page.
 
 ## Priority queue (reordered for visual launch)
 
 0. **Founder portrait integration:** add the approved generated portrait image to the repository, place it in a responsive founder section with the editable credit `Founder: CICAN GEORGE ALIN`, add alt text and verify public rendering. Then close the first visual identity milestone.
-1. **Quality and reliability:** first-pass resolution, blur/exposure diagnostics and safer working-copy processing are implemented. Next improve progress feedback, test real high-resolution images on desktop/mobile, and tune warnings against representative photos.
+1. **Quality and reliability:** first-pass resolution, blur/exposure diagnostics, safer working-copy processing and visible batch progress are implemented. Next test representative high-resolution images on desktop/mobile, tune warnings and add cancellation/recovery for long batches.
 2. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
 3. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
 4. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
@@ -105,4 +112,4 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-Priority 1 first-pass photo diagnostics and safer working-copy processing are implemented. Next add clear progress feedback and run representative image tests, while resolving the founder portrait binary-asset integration. The portrait must not be presented as deployed until its image is committed and verified on the live site.
+The first pass of Priority 1 now includes diagnostics, safer working copies and visible progress feedback. Next validate with representative large images and improve cancellation/recovery. Founder portrait artwork exists locally and public-display permission is confirmed, but the generated image binary has not yet been committed into the repository; integration remains pending until that asset can be uploaded and verified on the live site.
