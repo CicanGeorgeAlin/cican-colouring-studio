@@ -64,8 +64,8 @@ check('print preflight regression suite covers independent scenarios', require('
 check('print preflight module is loaded before inline application code', html.indexOf('./assets/print-preflight.js') >= 0 && html.indexOf('./assets/print-preflight.js') < html.indexOf('<script>'));
 check('shared book layout module loads as an independent script', /<script src=["']\.\/assets\/book-layout\.js["']><\/script>/.test(html) && html.indexOf('./assets/book-layout.js') < html.indexOf('<script>'));
 check('external app modules are not nested inside script elements', !/<script[^>]*>\s*<script\b/i.test(html));
-check('preview and PDF use the same shared page planner and image-fit geometry', html.includes('CicanBookLayout.buildPages(') && html.includes('CicanBookLayout.fitImage('));
-check('book layout regression suite covers page order and image geometry', fs.readFileSync(path.join(root,'tests/book-layout-regression.js'),'utf8').includes('landscape artwork is contained without distortion'));
+check('preview and PDF use the same shared page planner and image-fit geometry', html.includes('CicanBookLayout.buildPages(') && html.includes('CicanBookLayout.fitImage(') && html.includes('CicanBookLayout.renderPdfPages('));
+check('book layout regression suite covers page order and image geometry', fs.readFileSync(path.join(root,'tests/book-layout-regression.js'),'utf8').includes('landscape artwork is contained without distortion') && fs.readFileSync(path.join(root,'tests/book-layout-regression.js'),'utf8').includes('PDF renderer creates exactly one PDF page per planned page'));
 
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
