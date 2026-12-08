@@ -27,7 +27,7 @@ Do not redesign working features without a clear reason. Preserve the CICAN name
 - Keep the interface predominantly near-black with bright white typography and a restrained lime accent for key actions. Use warm off-white as the canvas colour for actual colouring-page previews.
 - Use original custom line-art illustrations and UI motifs. Do not copy competitors' layouts, artwork, branding, or marketing language.
 - The homepage should tell a visual story: photograph → line-art page → arranged book → publisher-ready package.
-- The founder portrait is a planned hero element. Do not invent or substitute a face. Wait for the founder to upload a photo and explicitly confirm it may be displayed publicly. Then create a tasteful line-art portrait treatment, preserve recognisable features, and add an editable founder credit/caption. Explain whether the portrait image itself is publicly downloadable as part of the site.
+- The founder portrait is an approved brand element only after the founder supplies a photo and explicitly authorises public display. The founder has now supplied a portrait and confirmed public use on 8 December 2026. A detailed black-and-white line-art treatment has been generated, preserving recognisable visible features. The generated image still needs to be added as a repository asset and integrated into the homepage; do not claim this is complete until the asset is committed and the live page is verified. Explain that any image placed on this public static site can be viewed and saved by visitors.
 - Make mobile layout as polished as desktop; test contrast, keyboard use, labels and reduced-motion preferences.
 - Avoid clutter, excessive animation, stock-photo appearance and generic template visuals. Do not introduce subscriptions or payment collection until the product, legal requirements, privacy, security and operating costs have been assessed.
 
@@ -65,6 +65,12 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 - Kept the founder portrait out of the site until the founder supplies and approves a photo for public display.
 - Added competitor research in `COMPETITOR-RESEARCH.md`; the core photo-to-colouring-book workflow already has direct competitors, so the strategy is to differentiate through publishing workflow and print education rather than claiming uniqueness.
 
+### Founder portrait approval — 8 December 2026
+
+- Founder supplied a portrait and explicitly authorised public display on the CICAN Colouring Studio website.
+- Generated a high-contrast black-and-white engraved line-art treatment with the founder credit.
+- **Repository integration remains outstanding:** the generated image has not yet been committed into `assets/`, and the homepage has not yet been updated to display it. Treat this as pending until the actual image file is present in GitHub and verified on the live site.
+
 ### Validation status
 
 - JavaScript syntax checked successfully after the homepage and directory changes.
@@ -75,7 +81,7 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Priority queue (reordered for visual launch)
 
-0. **Line-art brand redesign:** establish the premium illustrated studio look; create a custom line-art hero graphic and visual journey. Add the founder portrait only after the founder uploads and approves the photo for public display.
+0. **Founder portrait integration:** add the approved generated portrait image to the repository, place it in a responsive founder section with the editable credit `Founder: CICAN GEORGE ALIN`, add alt text and verify public rendering. Then close the first visual identity milestone.
 1. **Quality and reliability:** add photo quality diagnostics (resolution, blur/exposure warnings), safe image downscaling/tiling and progress feedback to avoid browser freezes.
 2. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
 3. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
@@ -90,4 +96,4 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-Priority 0 first-pass visual identity is implemented. Next, begin Priority 1: photo quality diagnostics and safer high-resolution processing. When the founder uploads a portrait and confirms it may be displayed publicly, create the portrait treatment as a separate approved design task.
+Priority 0 first-pass visual identity is implemented. Founder portrait artwork is generated and public-display permission is confirmed, but the image asset and homepage integration are still pending. Complete that integration first; then begin Priority 1: photo quality diagnostics and safer high-resolution processing.
