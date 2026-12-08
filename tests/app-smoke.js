@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+'use strict';
+
+// Dependency-free structural and JavaScript smoke checks for the static studio.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const htmlPath = path.join(root, 'index.html');
+const html = fs.readFileSync(htmlPath, 'utf8');
+let passed = 0;
+function check(name, condition) {
+  if (!condition) {
+    console.error('FAIL ' + name);
+    process.exitCode = 1;
+    return;
+  }
+  passed += 1;
+  console.log('PASS ' + name);
+}
+
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+check('HTML contains a document title and main landmark', /<title>[^<]+<\/title>/i.test(html) && /<main\b/i.test(html));
+check('HTML element IDs are unique', duplicates.length === 0);
+const idSet = new Set(ids);
+const labelTargets = [...html.matchAll(/<label\b[^>]*\bfor=["']([^"']+)["']/gi)].map(match => match[1]);
+check('every explicit form label points to an existing ID', labelTargets.length > 0 && labelTargets.every(id => idSet.has(id)));
+
+const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const externalEngineIndex = scriptTags.findIndex(match => /src=["']\.\/assets\/line-art-engine\.js["']/.test(match[1]));
+const inlineScripts = scriptTags.filter(match => !/\bsrc=/.test(match[1]) && match[2].trim());
+check('shared line-art engine is loaded before inline application code', externalEngineIndex >= 0 && scriptTags.findIndex(match => !/\bsrc=/.test(match[1]) && match[2].trim()) > externalEngineIndex);
+let syntaxOK = inlineScripts.length > 0;
+for (const script of inlineScripts) {
+  try { new vm.Script(script[2], { filename: 'index.html inline script' }); }
+  catch (error) { syntaxOK = false; console.error(error.stack); }
+}
+check('inline application JavaScript parses', syntaxOK);
+
+const localRefs = [...html.matchAll(/(?:src|href)=["'](\.{1,2}\/[^"'?#]+)["']/gi)].map(match => match[1]);
+const missingRefs = localRefs.filter(ref => !fs.existsSync(path.resolve(root, ref)));
+check('all relative local asset/page references exist', missingRefs.length === 0);
+const enginePath = path.join(root, 'assets', 'line-art-engine.js');
+check('shared line-art engine exports the expected processing API', fs.existsSync(enginePath) && /CicanLineArt/.test(fs.readFileSync(enginePath, 'utf8')) && /processGrayscale/.test(fs.readFileSync(enginePath, 'utf8')));
+check('import, recovery and PDF export paths remain present', /processingError/.test(html) && /jsPDF/.test(html) && /addFiles/.test(html));
+check('approved paper-and-ink visual direction remains present', /color-scheme:\s*light/i.test(html) && /#[fF]{3}(?:fff)?\b/.test(html) && !/radial-gradient\([^)]*#0[0-9a-f]{5}/i.test(html));
+
+console.log('\n' + passed + ' structural checks passed.');
+if (process.exitCode) process.exit(process.exitCode);
