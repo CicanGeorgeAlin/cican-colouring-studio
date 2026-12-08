@@ -65,14 +65,14 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 - Added an original SVG line-art illustration to the homepage showing a photo becoming a colouring page and then a book.
 - Added a restrained hand-drawn visual treatment using fine white outlines, muted ink strokes and lime highlights.
-- Kept the founder portrait out of the site until the founder supplies and approves a photo for public display.
+- At the initial visual-identity milestone the founder portrait was intentionally held back pending a supplied photo and explicit approval; it was subsequently approved, generated and integrated as documented below.
 - Added competitor research in `COMPETITOR-RESEARCH.md`; the core photo-to-colouring-book workflow already has direct competitors, so the strategy is to differentiate through publishing workflow and print education rather than claiming uniqueness.
 
 ### Founder portrait approval — 8 December 2026
 
 - Founder supplied a portrait and explicitly authorised public display on the CICAN Colouring Studio website.
 - Generated a high-contrast black-and-white engraved line-art treatment with the founder credit.
-- **Repository integration remains outstanding:** the generated image has not yet been committed into `assets/`, and the homepage has not yet been updated to display it. The available GitHub write connection currently supports text/blob payloads but no direct handoff from the generated image attachment; do not claim integration until the binary asset is actually committed and the live page is verified.
+- Subsequently committed the image at `assets/cican-founder-line-art.jpg` (18,363 bytes) and integrated it into the responsive homepage; verified the asset exists in the repository. Real-browser visual inspection remains outstanding.
 
 ### Photo diagnostics cycle — first pass implemented
 
@@ -178,3 +178,18 @@ The latest artwork-engine improvement adds Sobel non-maximum suppression to redu
 - Retuned the existing fine, balanced and bold threshold levels slightly to retain more detail in fine mode while suppressing more texture in bold mode.
 - Validation: JavaScript syntax parsed successfully; 49 HTML IDs checked with no duplicates.
 - Limitation: this is a classical image-processing refinement, not AI restoration or a guarantee of better results on every image. No visual browser regression suite or real-photo benchmark has yet been run; inspect outputs before treating this as a quality win.
+
+
+### Full repository and deployment audit — 8 December 2026
+
+- Audited the current main branch, repository root, homepage JavaScript, local asset references, privacy/terms files, competitor research and the latest 30 GitHub Pages Actions runs.
+- Current main HEAD: `59fea282e227e63e1eecae8479a6c2133f65e65e`.
+- Latest Pages workflow: run `48111260097`, conclusion `success`, built from the exact current HEAD SHA above. This confirms GitHub Pages deployment completed for the latest repository state.
+- Recent cancelled Pages runs were superseded by newer runs during rapid sequential commits. The latest run succeeded. An older custom workflow failure occurred before the duplicate custom workflow was removed; the current deployment path is the built-in Pages workflow.
+- Repository root contains `index.html`, `AUTOPILOT.md`, `README.md`, `COMPETITOR-RESEARCH.md`, `privacy.html`, `terms.html`, and `assets/`. The founder image exists in `assets/cican-founder-line-art.jpg` (18,363 bytes).
+- Homepage JavaScript syntax parses successfully. 49 HTML IDs were checked with no duplicates. Referenced privacy and terms pages exist. Founder image asset exists in the assets directory.
+- The current index includes the NMS edge-refinement implementation and the README documents it. The approved full black-and-white site redesign has not yet been implemented; current design still needs that planned overhaul.
+- Competitor research document is present. It records direct competitors and appropriately avoids claims that CICAN is first or unique.
+- Privacy and terms notices remain interim drafts. A dedicated public privacy contact email, complete controller contact details and legal review are outstanding before commercial launch.
+- No complete real-device/browser interaction test, representative photo-quality benchmark, or printer-certified PDF preflight has been performed. Do not equate successful GitHub Pages build with full product QA.
+- A direct fetch of the live GitHub Pages URL was not available through the connected verification route during this audit; deployment success is verified from GitHub Actions, not a separate visual browser inspection.
