@@ -441,3 +441,15 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Final code verification: clean engine tests 9/9 passed; app inline JavaScript parses; 61 HTML IDs are unique; new clean engine script loads before inline app code; selector and invocation are present. Full classic/preflight/book-layout suites are retained unchanged; no new claim of rerunning every prior suite is made in this cycle.
 - Limitations: synthetic tests do not establish aesthetic quality on real photos. No real-photo V2 output comparison, Pixel 6 browser test, print proof or actual PDF validation has been performed. Classic remains the default pending that comparison.
 - Final GitHub Pages deployment SHA/run to be recorded once Actions completes for the exact final commit.
+
+
+### Continue — clean-engine mobile efficiency and full regression verification
+
+- Pass A verified previous Pages run `48137637283` succeeded for exact previous HEAD `da2f1d8a2e9d55421bcbbb4a9f45e4a9ab858ae4`; re-fetched the app, both line-art engines, regression suites, README and AUTOPILOT. No newer production deployment existed at the start of this cycle.
+- Optimized experimental engine range filtering by precomputing the 511 possible grayscale-difference weights rather than evaluating an exponential for each neighbour of each pixel.
+- Reused the hysteresis work queue for connected-component cleanup, eliminating separate full-frame `seen` and `component` arrays. This reduces memory pressure for the experimental mobile path while retaining the same synthetic output rules.
+- Ran all four checked-in regression suites from the fetched current source: clean engine 9/9, classic line-art 7/7, print preflight 11/11, book layout/PDF mock 13/13. Total 40/40 scenarios passed.
+- App inline JavaScript parses; 61 HTML IDs are unique; clean-engine selector and call path are present. A 420×420 synthetic stress input completed in 614 ms in this execution environment; this is not a Pixel 6/browser benchmark and must not be used as a mobile performance promise.
+- Real-photo aesthetic quality, Pixel 6 interaction/performance, print proof and actual PDF export remain unverified. Classic stays the default; experimental clean mode remains opt-in.
+- Next: compare both methods on the user's original railway portrait on their device, then adjust line density and printable line weight based on actual results. Do not promote the experimental engine to default until it wins that comparison.
+- Final Pages deployment SHA/run to be added after exact-HEAD Actions success.
