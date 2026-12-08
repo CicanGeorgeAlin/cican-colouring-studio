@@ -82,15 +82,23 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ### Processing feedback cycle — first pass implemented
 
+- Code commit: `f1c11f9c08dd6111540d4b0f81d426a40652cef1`.
 - Added an accessible live status message and progress bar for multi-photo uploads and batch conversion.
 - Conversion now yields to the browser between photographs so progress updates can paint instead of waiting until the entire batch finishes.
 - Added per-file progress messaging and a completion reminder to review quality warnings and approve artwork deliberately.
 - Code commit: `f1c11f9c08dd6111540d4b0f81d426a40652cef1`.
 
+### Pages deployment reliability update
+
+- Identified two competing deployment workflows: the repository custom `.github/workflows/pages.yml` and GitHub Pages built-in `pages build and deployment` workflow.
+- The custom workflow repeatedly uploaded a `github-pages` artifact but then failed to find that artifact during its own deploy step, while the built-in workflow had succeeded on the preceding deployment.
+- Removed the duplicate custom workflow in commit `04394304fce3e14eed6b5e549b679b8b184fbb68`, leaving GitHub Pages built-in deployment as the single deployment path. Verify the next built-in run before calling the issue resolved.
+
 ### Validation status
 
 - JavaScript syntax checked successfully with the browser script parsed through the JavaScript engine after the progress changes.
-- Previous deployment for the diagnostics milestone completed successfully: Actions run `48103906741` for commit `4789262ff86cbd72a4c3e85ae67accfe77d88013` succeeded. The new progress-feedback commit is awaiting its own deployment confirmation.
+- Previous built-in deployment for the diagnostics milestone completed successfully: Actions run `48103906741` for commit `4789262ff86cbd72a4c3e85ae67accfe77d88013` succeeded.
+- The progress-feedback commit and workflow cleanup require a new built-in deployment confirmation.
 - No full mobile/desktop browser interaction test or representative real-photo quality benchmark has yet been completed.
 - Publisher links are sourced from provider pages, but have not all been manually clicked through in a live browser.
 - Founder portrait asset integration remains pending; generated art is not yet committed to the repository or verified on the live page.
@@ -112,4 +120,4 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-The first pass of Priority 1 now includes diagnostics, safer working copies and visible progress feedback. Next validate with representative large images and improve cancellation/recovery. Founder portrait artwork exists locally and public-display permission is confirmed, but the generated image binary has not yet been committed into the repository; integration remains pending until that asset can be uploaded and verified on the live site.
+The first pass of Priority 1 now includes diagnostics, safer working copies and visible progress feedback. Next verify that the single built-in Pages workflow deploys cleanly, then validate with representative large images and improve cancellation/recovery. Founder portrait artwork exists locally and public-display permission is confirmed, but the generated image binary has not yet been committed into the repository; integration remains pending until that asset can be uploaded and verified on the live site.
