@@ -47,7 +47,10 @@ check('import, recovery and PDF export paths remain present', /processingError/.
 check('approved paper-and-ink visual direction remains present', /color-scheme:\s*light/i.test(html) && /#[fF]{3}(?:fff)?\b/.test(html) && !/radial-gradient\([^)]*#0[0-9a-f]{5}/i.test(html));
 check('artwork cards expose accessible earlier/later page controls', /Move earlier in book/.test(html) && /Move later in book/.test(html) && /aria-label","Move "/.test(html));
 check('page order is saved per project and restored from local storage', /function saveProjectOrder\(\)/.test(html) && /cican-project-order:/.test(html) && /projectRecords\.sort/.test(html));
-check('interior PDF preserves the visible artwork gallery order', /let ready=items\.filter\(x=>x\.done&&x\.approved\)/.test(html) && /PDF follows the order shown in your artwork gallery/.test(html));
+check('interior PDF preserves the visible artwork gallery order', /let ready=items\\.filter\\(x=>x\\.done&&x\\.approved\\)/.test(html) && /PDF follows the order shown in your artwork gallery/.test(html));
+check('book preview builds the same approved-artwork page sequence as the PDF', /function buildBookPreview\\(\\)/.test(html) && /bookPreviewPages\\.push\\(\\{type:"artwork"/.test(html) && /bookPreviewPages\\.push\\(\\{type:"reverse"/.test(html));
+check('book preview provides accessible previous and next page navigation', /id="bookPrev"/.test(html) && /id="bookNext"/.test(html) && /aria-live="polite"/.test(html));
+check('four-page opening option accurately identifies its two blank pages', /4 · Title, copyright and 2 blank pages/.test(html));
 
 console.log('\n' + passed + ' structural checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
