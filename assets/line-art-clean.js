@@ -3,7 +3,7 @@
 function processGrayscaleClean(gray,width,height,options={}){
  if(!gray||gray.length!==width*height||width<5||height<5)throw new Error("Invalid grayscale image dimensions");
  const n=width*height,smoothed=new Float32Array(n),magnitude=new Float32Array(n),direction=new Uint8Array(n),suppressed=new Float32Array(n),out=new Uint8ClampedArray(n);
- const detail=options.detail||"balanced",rangeSigma=detail==="fine"?38:detail==="bold"?22:30,spatial=[[1,2,1],[2,4,2],[1,2,1]];
+ const detail=options.detail||"balanced",rangeSigma=detail==="fine"?46:detail==="bold"?28:38,spatial=[[1,2,1],[2,4,2],[1,2,1]];
  // Edge-preserving 3x3 bilateral smoothing suppresses sensor grain while retaining strong boundaries.
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
   const k=y*width+x,center=gray[k];let sum=0,weight=0;
@@ -25,9 +25,9 @@ function processGrayscaleClean(gray,width,height,options={}){
  }
  let total=0;for(const v of bins)total+=v;
  if(!total){out.fill(255);return out}
- const percentile=detail==="fine"?.82:detail==="bold"?.92:.87,target=Math.max(1,Math.ceil(total*percentile));let cumulative=0,high=40;
+ const percentile=detail==="fine"?.90:detail==="bold"?.97:.95,target=Math.max(1,Math.ceil(total*percentile));let cumulative=0,high=40;
  for(let i=0;i<bins.length;i++){cumulative+=bins[i];if(cumulative>=target){high=i;break}}
- high=Math.max(detail==="fine"?24:detail==="bold"?58:38,Math.min(high,230));const low=high*(detail==="fine"?.38:.45),state=new Uint8Array(n),queue=new Int32Array(n);let head=0,tail=0;
+ high=Math.max(detail==="fine"?24:detail==="bold"?58:38,Math.min(high,230));const low=high*(detail==="fine"?.58:detail==="bold"?.75:.68),state=new Uint8Array(n),queue=new Int32Array(n);let head=0,tail=0;
  for(let k=0;k<n;k++)if(suppressed[k]>=high){state[k]=2;queue[tail++]=k}else if(suppressed[k]>=low)state[k]=1;
  // Hysteresis connects weak contour segments only when they touch a strong contour.
  while(head<tail){const k=queue[head++],x=k%width,y=(k/width)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<1||yy<1||xx>=width-1||yy>=height-1)continue;const q=yy*width+xx;if(state[q]===1){state[q]=2;queue[tail++]=q}}}
