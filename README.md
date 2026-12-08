@@ -96,3 +96,8 @@ With Node.js installed, run `node tests/app-smoke.js` from the repository root. 
 ### Arrange colouring pages before export
 
 In the Artwork gallery, use the up and down arrow controls on each photo card to move that illustration earlier or later in the book. The chosen order is saved locally in the same browser for that project and restored when the project is reopened. The interior PDF follows the visible gallery order, including only finished illustrations you have approved. This order is browser-local and is not synced to another device.
+
+
+### Preview the interior before exporting
+
+Open Book builder and select **Preview book** to inspect the generated interior one page at a time. Previous/Next navigation follows the same sequence as the PDF: title page, copyright page, any additional blank opening pages, each approved finished illustration in gallery order, and a blank reverse page after each illustration. The preview reports the expected PDF page count. It is an on-screen review aid, not a print proof; download and inspect the actual PDF before submission. The four-opening-page option currently adds two blank pages after title and copyright.
