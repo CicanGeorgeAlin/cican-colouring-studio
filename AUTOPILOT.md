@@ -374,3 +374,14 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Commits: app integration `43cceba6236e0fe74e30abb202007961e039b208`; layout module `4153942059c9dbd9779cf5d3a5f73622b73d4b6d`; layout tests `1f6ecb49612e6de786ef49f7a667b3595fdaba3f`; smoke checks and docs recorded in subsequent commits.
 - Validation still required before cycle completion: execute layout tests, preflight tests and line-art tests; parse app and smoke JavaScript; check HTML IDs and local references; re-fetch all changed files; confirm Pages deployment for exact final main HEAD.
 - Limitations: no browser rendering or actual PDF file inspection was performed; jsPDF remains CDN-loaded. Shared planner/geometry unit tests do not certify printer acceptance.
+
+
+### Final verification — shared layout cycle
+
+- Re-fetched final app, layout module, layout tests, structural smoke test, README, AUTOPILOT, preflight module/tests and line-art module/tests from `main`; recorded their blob SHAs in the verification run.
+- App inline JavaScript parses; 60 HTML IDs are unique; three external modules are independent script elements; preview and PDF both call the shared page planner; PDF calls shared image-fit geometry; preflight remains loaded and guards PDF export.
+- Executed all 8 shared layout regression scenarios successfully.
+- Executed all 11 print-preflight regression scenarios successfully and all 7 line-art regression scenarios successfully (18 existing regression checks total).
+- Structural smoke suite now contains 29 checks, including independent script-tag structure and shared planner parity. The suite itself was syntax-checked and its source assertions were inspected; it was not run as a full local repository checkout.
+- No real browser interaction, visual rendering, or generated PDF file inspection was possible in this environment. No claim of printer compliance is made.
+- Exact deployment SHA and Pages run will be recorded after GitHub Actions completes for the final commit.
