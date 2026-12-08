@@ -343,3 +343,15 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Validation still required after documentation and final log update: fetch final `main` files, parse all inline application scripts and test script, check unique HTML IDs, confirm preflight/export guard assertions and verify the Pages run for exact final HEAD.
 - Limitations: no browser interaction test, no real PDF content inspection and no publisher-template comparison. Structural tests are present but the full smoke suite is not claimed as executed.
 - Next: use a browser to exercise passing and failing preflight scenarios, then validate actual PDF page count and image placement against the preview.
+
+
+### Independent print-preflight regression suite — 8 December 2026
+
+- Pass A verified previous Continue at exact SHA `19af87090096bea08c4e28a54a5075ff03493788`; Pages run `48124334583` completed successfully for that exact SHA (build, deploy and status report all green). Re-fetched `index.html`, `AUTOPILOT.md`, `README.md`, `tests/app-smoke.js`, `tests/line-art-regression.js` and `assets/line-art-engine.js`. Confirmed previous preflight checks and PDF export guard remained present.
+- Extracted the rule logic into `assets/print-preflight.js` and connected the UI to this module. The browser interface and automated tests now share the same pure evaluation function.
+- Added `tests/print-preflight-regression.js` with 10 scenarios: valid approved book, no approved art, unsupported bleed, stale artwork dimensions, low source DPI warning, crop warning, finished-but-unapproved pages, invalid custom trim, unsafe raster dimensions, and missing dimension data. It also checks expected page count and approved count.
+- Executed the independent Node.js regression suite locally against the module and test source: all 11 assertions/scenarios passed. During testing, corrected two real edge cases: do not show a generic all-clear note when unapproved pages already generated an explanatory note; missing dimension data now produces a safe blocking result without a crash or cascading mismatch warning.
+- App integration commit: `504c6d802526fdf6fa2963fda7c00be180014b65`. Rule module commits: `9a54dd145740781c83356f56d198f12160ec1edc`, `fcdbfd7a1b62b4d757536bf6f45e9aba6ab1584c`, `e8f63bf2379ad74cdce5cb7e0e6b0bc3d9135e03`. Test commits: `d52d888164040edf1f327afd23e681e939bbb30a`, `d886a8d60171ba24e42d8d07e4161f7faa5ae165`, `d8d62b0d373b70cb7aa50d1e9fe16e7b1fd75d1b`. README update: `4962dcc0f3729017a07e45d0c62af7c972863d25`.
+- Final validation to follow: re-fetch all changed files from main, parse app/module/test scripts, run exact fetched regression test sources, inspect HTML IDs and local references, then verify the Pages workflow for the exact final HEAD.
+- Limitations: this suite tests preflight rules only. It does not create PDFs, inspect page images or margins, test IndexedDB/browser UI, compare KDP/Lulu templates or certify print acceptance.
+- Next: run a real browser workflow with representative sample photos, then compare actual PDF page count and image placement to the book preview.
