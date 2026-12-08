@@ -38,6 +38,8 @@ The approved next design stage is a complete black-and-white colouring-book aest
 
 ## Product roadmap and commercial model
 
+The premium quality strategy and competitor benchmark are documented in [`docs/PRODUCT-QUALITY-STRATEGY.md`](docs/PRODUCT-QUALITY-STRATEGY.md). The direction is a hybrid studio: optional semantic AI illustration through a secure service, local faithful conversion, manual refinement and publisher-aware print checks. The current edge engines are not claimed to be market-leading.
+
 CICAN Colouring Studio is being developed as a guided publishing platform, not only an image converter. Planned modules include project management, photo quality checks, improved line-art processing, book layout and preview, publisher-specific export profiles, print preflight, publishing education, and marketing tools.
 
 The initial product is intended to be free to use. Optional support is available through Buy Me a Coffee. Paid subscriptions, cloud storage, accounts, payment processing and premium features are future possibilities only; they are not currently implemented or promised.
