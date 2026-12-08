@@ -64,6 +64,10 @@ This is an initial production prototype, not a certified KDP or Lulu preflight e
 
 The current studio interface uses a warm-white paper background, black ink typography and outlined controls/cards. The visual system is designed to feel like a clean colouring-book page and adapts to mobile screens.
 
+## Import and export recovery
+
+Photograph imports are isolated per file: an unreadable or unprocessable image is reported while the remaining files continue. The file picker resets after an import batch so the same selection can be retried. Project-restore failures are surfaced in the studio status area. PDF export explains when its external PDF library cannot load. These recovery messages do not guarantee that every browser or file will be supported.
+
 ## Accessibility improvements
 
 The studio includes a keyboard-visible skip link, explicit form-label associations, labelled section navigation, programmatic navigation state, and focus indicators. These are baseline improvements, not a complete accessibility audit; screen-reader and assistive-technology testing remains outstanding.
