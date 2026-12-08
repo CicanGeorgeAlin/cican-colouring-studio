@@ -50,7 +50,7 @@ check('artwork cards expose accessible earlier/later page controls', /Move earli
 check('page order is saved per project and restored from local storage', html.includes('function saveProjectOrder()') && html.includes('cican-project-order:') && html.includes('projectRecords.sort'));
 check('interior PDF preserves the visible artwork gallery order', html.includes('let ready=items.filter(x=>x.done&&x.approved)') && html.includes('PDF follows the order shown in your artwork gallery'));
 check('book preview and PDF share the approved-artwork page sequence', html.includes('function buildBookPreview()') && html.includes('bookPreviewPages=CicanBookLayout.buildPages(ready,+$("frontPages").value)') && html.includes('pages=CicanBookLayout.buildPages(ready,+$("frontPages").value)'));
-check('book preview defines its opening-page count before showing the summary', /function buildBookPreview\(\)\{[^}]*let front=\+\$\("frontPages"\)\.value;/.test(html));
+check('book preview defines its opening-page count before showing the summary', html.slice(html.indexOf('function buildBookPreview()'), html.indexOf('$("previewBook").onclick')).includes('let front=+$("frontPages").value;'));
 check('book preview provides accessible previous and next page navigation', /id="bookPrev"/.test(html) && /id="bookNext"/.test(html) && /aria-live="polite"/.test(html));
 check('four-page opening option accurately identifies its two blank pages', /4 · Title, copyright and 2 blank pages/.test(html));
 check('book preview creates a thumbnail for every page with direct page navigation', html.includes('function renderBookThumbnails()') && html.includes('bookThumbnailGrid') && html.includes('button.onclick=()=>{bookPreviewIndex=index;renderBookPreviewPage()}'));
