@@ -355,3 +355,6 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Final validation to follow: re-fetch all changed files from main, parse app/module/test scripts, run exact fetched regression test sources, inspect HTML IDs and local references, then verify the Pages workflow for the exact final HEAD.
 - Limitations: this suite tests preflight rules only. It does not create PDFs, inspect page images or margins, test IndexedDB/browser UI, compare KDP/Lulu templates or certify print acceptance.
 - Next: run a real browser workflow with representative sample photos, then compare actual PDF page count and image placement to the book preview.
+
+
+- Refined the structural app smoke tests after extracting the module: assertions now inspect the shared preflight module rather than expecting rule strings to remain embedded in `index.html`. Confirmed the module load order and UI integration are also checked. Smoke-test update commit: `8ba262311864b63d06cf8aa9810c7eb70193f983`. README clarification: `6f5286d451242d4590490e35c52107a869d02fe1`.
