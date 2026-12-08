@@ -117,3 +117,8 @@ The rule-based preflight checks live in `assets/print-preflight.js`, separate fr
 
 
 The app's structural smoke checks also verify that the standalone preflight module is loaded before the app and that the browser UI calls the shared evaluator. The independent preflight scenario suite is separate from the broader structural smoke suite.
+
+
+### Shared book layout and page geometry
+
+The interior preview and PDF export use the same planner in `assets/book-layout.js` for opening pages, approved illustrations in gallery order, and blank reverse pages. The planner also calculates centred contain-fit image placement inside a quarter-inch margin. Run `node tests/book-layout-regression.js` for deterministic page-sequence and geometry tests. These tests validate the shared layout calculations, not a rendered PDF file or printer acceptance.
