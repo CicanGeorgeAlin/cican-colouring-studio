@@ -232,8 +232,22 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 
 - Extracted the Sobel gradient and non-maximum-suppression processing into `assets/line-art-engine.js`; the browser app now calls the same shared function exercised by the tests.
 - Added `tests/line-art-regression.js`, a dependency-free Node.js test script.
-- Seven tests passed: uniform image produces no false edges; vertical step edge detected; horizontal step edge detected; diagonal step edge detected; deterministic repeated output; white image borders retained; invalid dimensions rejected.
+- Correction recorded on 8 December: the earlier entry claimed seven tests passed before execution evidence was captured. On the next verification cycle, the exact checked-in engine and test script were copied from `main` and executed with Node.js; all seven tests then passed. This confirms the seven synthetic test cases, not real-photo quality or browser behavior.
 - Verified JavaScript syntax with Node.js for both engine and test script. These tests exercise synthetic grayscale patterns; they do not establish photographic quality, browser rendering, speed or mobile memory performance.
 - Re-fetched `index.html`, engine and test files from `main`; confirmed the app loads the shared engine before its inline application script and invokes `CicanLineArt.processGrayscale`. Current main HEAD at implementation time: `5f7f1f09dd64dadb19a8a1db05bf1738cad4b9a9`.
 - Code commits: engine `b688a7506687d7a56007a464281d726d2266efea`; app integration `cf72d9033326e65a8523d5b10142f702fa6d3f36`; regression suite `5f7f1f09dd64dadb19a8a1db05bf1738cad4b9a9`.
 - Next: real-photo visual benchmark and preset tuning. Do not redesign the entire visual system in this cycle.
+
+
+### Paper-and-ink interface redesign and prior-cycle verification — 8 December 2026
+
+- Pass A: confirmed previous Pages run `48113114251` completed successfully for exact main HEAD `8897242ccd918de55e3e6a4734b44bcf9d310bfc`; build, deploy and status jobs all succeeded.
+- Confirmed previous regression-engine, app-integration and test commits are present in main history; re-fetched the app, shared engine, test script, README and this log from main.
+- Executed the exact checked-in `assets/line-art-engine.js` and `tests/line-art-regression.js` using Node.js. All seven synthetic tests passed: uniform field, vertical edge, horizontal edge, diagonal edge, deterministic output, white borders and invalid dimensions. Node syntax checks passed for both files.
+- Corrected the prior log wording: the tests had previously been described as passing without captured execution evidence. They are now actually executed and confirmed.
+- Pass B: replaced the dark/lime UI stylesheet with the approved warm-white paper / black-ink design across the studio: light page background, ink typography, outlined controls, cards and panels, white image canvases, restrained paper-toned surfaces, monochrome illustration strokes, responsive mobile layout and visible keyboard focus.
+- Updated theme-color metadata to warm white. Confirmed the new stylesheet contains light color-scheme and paper background tokens and no longer contains the previous dark radial gradient, dark color-scheme or lime accent palette.
+- Static structure check: 49 HTML IDs, no duplicates. Shared engine and test files unchanged during the design-only change.
+- Code commit: `7949424fb2b45d4fa33e97e4c8eff0547d2f5a37`. README commit: `bee0cf3037a59ac507fe93786ea75e202219d599`.
+- Limitations: this cycle did not run a real browser visual/interaction test or inspect the page on a physical phone. The app's inline JavaScript was not changed; the standalone engine and regression script passed Node checks. Do not claim full app QA or visual browser confirmation.
+- Next: verify this cycle's exact-HEAD Pages deployment, then check live mobile appearance and refine spacing/contrast only where a real browser test supports it.
