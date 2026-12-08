@@ -73,6 +73,7 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ### Photo diagnostics cycle — first pass implemented
 
+- Code commit: `77e39063d4efaf6a5d9187bce858b7b84cf04c6c`; documentation commits: `efc058bbae35963e06185c408d61764bfa1b1e27` and `4bf93df38ffbb80a2d9cbbfe7cb04437cf8b6ac2`.
 - Added advisory photo checks for likely blur, extreme dark/bright exposure and estimated source resolution against the selected DPI and trim settings.
 - Added per-photo warnings and a collection-level quality summary.
 - Kept originals unchanged in IndexedDB; line-art edge analysis now uses a reduced working copy capped at approximately 3.5 megapixels to reduce peak memory use.
@@ -81,8 +82,9 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ### Validation status
 
-- JavaScript syntax checked successfully after the photo diagnostics changes.
-- The latest Actions run must be checked for deployment status; no full mobile/desktop browser interaction test has yet been completed.
+- JavaScript syntax checked successfully with the browser script parsed through the JavaScript engine after the diagnostics and oversized-output safeguards.
+- GitHub Actions run `48103853440` for the latest commit is queued/waiting; deployment is not yet confirmed.
+- No full mobile/desktop browser interaction test or real-photo quality benchmark has yet been completed.
 - Publisher links are sourced from provider pages, but have not all been manually clicked through in a live browser.
 - Founder portrait asset integration remains pending; generated art is not yet committed to the repository or verified on the live page.
 
