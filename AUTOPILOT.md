@@ -58,6 +58,13 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 - Documented that subscriptions, cloud storage, accounts and premium features are future possibilities, not current features.
 - Fixed duplicate photo upload logic and escaped newlines in the JavaScript in the preceding cycle.
 
+### Visual identity cycle — first pass completed
+
+- Added an original SVG line-art illustration to the homepage showing a photo becoming a colouring page and then a book.
+- Added a restrained hand-drawn visual treatment using fine white outlines, muted ink strokes and lime highlights.
+- Kept the founder portrait out of the site until the founder supplies and approves a photo for public display.
+- Added competitor research in `COMPETITOR-RESEARCH.md`; the core photo-to-colouring-book workflow already has direct competitors, so the strategy is to differentiate through publishing workflow and print education rather than claiming uniqueness.
+
 ### Validation status
 
 - JavaScript syntax checked successfully after the homepage and directory changes.
@@ -65,20 +72,6 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 - GitHub Pages deployment for the latest commits is pending/waiting at the time of this update.
 - A full mobile/desktop browser interaction test has not yet been completed.
 - The live site has not yet been confirmed against the latest commit.
-
-## Priority queue
-
-1. **Quality and reliability:** add photo quality diagnostics (resolution, blur/exposure warnings), safe image downscaling/tiling and progress feedback to avoid browser freezes.
-2. **Artwork engine:** improve line-art controls and output quality; preserve fine architectural details and offer clean, bold and detailed presets.
-3. **Project workspace:** persistent project library, page ordering, duplicate detection, autosave status, export/restore and clear local-storage controls.
-4. **Book designer:** visual page thumbnails, drag-to-reorder, page preview, blank reverse-page rules, title/copyright/dedication/contents pages and page-count checks.
-5. **Publisher profiles:** separate profiles for KDP, Lulu, IngramSpark, Bookvault, Mixam and Blurb; current trim, bleed, margins, file and cover requirements; official source links and last-checked dates.
-6. **Print preflight:** PDF page-size inspection, page-count checks, image effective-DPI checks, bleed/safe-area warnings, font and colour-space checks where technically possible. Clearly report checks that cannot be verified in-browser.
-7. **Cover production:** provider-specific cover calculators/templates, correct spine calculations and export formats; no generic cover proof presented as final.
-8. **Learning centre:** step-by-step guides for planning, copyright/permissions, ISBNs, pricing, proof copies, print-on-demand, batch printing, distribution and marketing.
-9. **Marketing studio:** book title, description, keywords, metadata, promotional images and launch checklist.
-10. **Product readiness:** accessibility, privacy policy, terms, support, analytics with consent, performance, security and cross-device testing.
-11. **Future business model:** evaluate optional paid features only after usage and demand are demonstrated. Any subscription system will require secure server-side accounts and payment integration; do not collect payment details in this static GitHub Pages app.
 
 ## Priority queue (reordered for visual launch)
 
@@ -97,4 +90,4 @@ Strategic response: do not claim to be the first or only photo-to-colouring-book
 
 ## Next action on Continue
 
-Start Priority 0: inspect the current homepage and implement the first pass of the custom line-art visual identity. Use an original SVG/CSS illustration and an explicit portrait placeholder; do not add a founder photo until one is supplied and approved.
+Priority 0 first-pass visual identity is implemented. Next, begin Priority 1: photo quality diagnostics and safer high-resolution processing. When the founder uploads a portrait and confirms it may be displayed publicly, create the portrait treatment as a separate approved design task.
