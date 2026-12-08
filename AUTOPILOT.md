@@ -385,3 +385,13 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Structural smoke suite now contains 29 checks, including independent script-tag structure and shared planner parity. The suite itself was syntax-checked and its source assertions were inspected; it was not run as a full local repository checkout.
 - No real browser interaction, visual rendering, or generated PDF file inspection was possible in this environment. No claim of printer compliance is made.
 - Exact deployment SHA and Pages run will be recorded after GitHub Actions completes for the final commit.
+
+
+## Continue — PDF page renderer extraction and mock validation
+
+- Pass A verified main HEAD `9f84d856243ddef0b8cc7033163917fa28ce2454` and Pages run `48131919619` succeeded for that exact SHA. Re-fetched previous app, modules, tests and docs; confirmed shared page planner and previous changes were deployed.
+- Pass B extracted PDF page drawing into `CicanBookLayout.renderPdfPages`. The app now passes the exact shared page plan to this renderer; it creates page breaks, title/copyright text and contained artwork images, leaving reverse pages blank.
+- Added deterministic mock-jsPDF tests covering one output page per planned page, addPage count, artwork image order, blank reverse pages, title/copyright text, landscape orientation and missing-canvas rejection.
+- Updated structural smoke checks and README. These mock tests validate calls and ordering, not binary PDF output or browser download behaviour.
+- Commits: app integration `7af05fb55558c9bc8db6df3bb495dcf493606378`; shared renderer `ffb0fa6d188300bc44cf9cb0f109e376b1ff3f11`; mock tests `1b95bbafe1aa6b23c3e2eacc65e8575433ea5a83`; further docs and smoke changes to follow.
+- Tests and deployment verification pending.
