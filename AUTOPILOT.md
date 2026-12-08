@@ -468,3 +468,17 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - No new application feature or AI provider was implemented in this strategy-only cycle. No comparative winner claim is made. Current Pixel 6 performance, real-photo blind benchmark, printed proof and publisher acceptance remain untested.
 - Next implementation: build the benchmark and quality-review workflow around a rights-cleared photo set, then select an AI provider only after comparing output quality, privacy, licensing, operating cost and integration requirements.
 - Final deployment SHA/run to be confirmed after GitHub Pages completes for the exact final commit.
+
+
+## Continue — publisher-sized ChatGPT photo handoff
+
+- Re-fetched the current main-branch application and verified the existing upload, local IndexedDB originals, publisher settings, local line-art fallback, approval, book builder, cover designer and publisher guides remain in place.
+- Added a ChatGPT handoff panel to the Artwork section without replacing existing studio features.
+- The user can choose an original photograph, prepare a separate PNG at the selected publisher trim, bleed, fit and DPI settings, and download it. The original source file stored in IndexedDB is not overwritten.
+- The prepared PNG embeds the selected DPI metadata through the existing PNG pHYs writer. The UI shows target pixel dimensions and an estimated effective source DPI; it explicitly warns that upscaling does not create missing photographic detail.
+- Added a reusable CICAN prompt for faithful, detailed black-and-white colouring-book line art, with a copy control. The handoff remains manual: no image is sent to ChatGPT, no API key or API billing is introduced, and no automatic result return is claimed.
+- Added a 24-megapixel guard for prepared reference exports and synced the selected-original dropdown with project gallery changes. Changing trim size refreshes the displayed prepared-photo metrics.
+- Important limitation: ChatGPT-generated images can have different pixel dimensions from the reference; imported artwork still requires a separate print-quality check. Fit preserves the complete image with white margins; Fill crops to the page frame.
+- Application code commits: 292d669d4599da3fbfab4711b81f08c9211de355, c4f8e6119d98ea714b4db19d498c3d144dd3ac04 and 6449c85709929ddd8ddf264d6c7f84ba0628fcf3, followed by the initial disabled state and documentation.
+- Validation in this cycle: inline application JavaScript parses with new Function; 71 HTML IDs are unique; handoff panel, prepared-photo PNG export, DPI metadata writer and prompt-copy controls are present. Full browser interaction, IndexedDB persistence, actual PNG metadata inspection, mobile-device performance and real ChatGPT output have not been tested here.
+- Next: verify GitHub Pages deployment for the exact final HEAD, then ask the user to test the workflow on their Pixel 6 with one real photo. Do not claim end-to-end browser validation until that test is completed.
