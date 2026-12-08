@@ -18,7 +18,7 @@ The first browser-based studio includes:
 - Multiple photograph uploads and a local project batch.
 - Advisory photo diagnostics for likely blur, extreme exposure and estimated source resolution at the selected print settings; diagnostics and previews recalculate when print settings change, and changed artwork must be approved again.
 - Reduced-resolution working copies for edge analysis to limit memory use, while retaining the original photo locally unchanged.
-- Browser canvas-size guardrails for unusually large output settings.
+- Conservative browser canvas guardrails: output is limited to 12 million pixels and 16,384 pixels per side; custom trim calculations are bounded to 1–20 inches. These are safety limits, not device-memory guarantees.
 - Cancellable batch conversion with per-image error recovery; completed images remain available and unfinished images can be retried.
 - Automatic browser-side edge-based black-and-white line-art conversion.
 - Original-versus-line-art comparison slider.
