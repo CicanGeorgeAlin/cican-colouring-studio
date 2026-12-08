@@ -64,6 +64,10 @@ This is an initial production prototype, not a certified KDP or Lulu preflight e
 
 The current studio interface uses a warm-white paper background, black ink typography and outlined controls/cards. The visual system is designed to feel like a clean colouring-book page and adapts to mobile screens.
 
+## Accessibility improvements
+
+The studio includes a keyboard-visible skip link, explicit form-label associations, labelled section navigation, programmatic navigation state, and focus indicators. These are baseline improvements, not a complete accessibility audit; screen-reader and assistive-technology testing remains outstanding.
+
 ## Run locally
 
 Open `index.html` in a modern browser. No build step is required. PDF export loads jsPDF from a CDN and therefore requires an internet connection for that feature.
