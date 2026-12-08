@@ -406,3 +406,5 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - The 29 structural smoke assertions are present; the smoke file was syntax-parsed and its source was inspected, but the complete smoke program was not run against a full local repository checkout.
 - Mock PDF tests do not produce or inspect a real PDF file. No browser UI, CDN loading, download, or print-provider acceptance test was performed. Real-device PDF validation remains outstanding.
 - Final deployment SHA/run to be recorded once Pages reports success for the exact final commit.
+
+- Deployment completed successfully: GitHub Pages run `48134854331` for exact final application/test commit `e7babdfa13c846583729d5146ee24773bb770160`.
