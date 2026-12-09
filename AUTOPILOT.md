@@ -523,3 +523,17 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - GitHub Pages build and deployment succeeded for exact SHA `1f4292d8fff3e9edf116f092e0964dff46f8f77c`: run `48333688100`.
 - The GitHub Actions quality gate is now active. Its scope is structural and synthetic regression tests only; real browser, real-photo, mobile and print-provider validation remain outstanding.
 - Next: founder tests the multi-image workflow on the Pixel 6, including project refresh/restore and ZIP extraction; then implement a rights-cleared real-photo quality benchmark before changing the line-art defaults.
+
+
+## Continue — project recovery hardening
+
+### Pass C — per-project settings and approval recovery
+
+- Inspected the actual IndexedDB record schema and restore path. Before this pass, original photographs were stored per project and page order was stored locally, but book settings and per-image approval state were not retained across a refresh.
+- Added per-project localStorage settings keyed by project name: notes, publisher, trim size, bleed, DPI, image fit, line-art method/detail, custom dimensions, book title, author, opening-page choice and cover-concept inputs.
+- Project settings are restored before saved source images are regenerated, so regeneration uses the saved print and processing choices. New project names default the book title to the project name and the author to CICAN.
+- Added IndexedDB metadata updates for artwork approval. Approval state is saved when toggled and restored when the source image is regenerated successfully. If regeneration fails under the restored settings, the approval is cleared rather than treating a missing output as publishable.
+- Updated the smoke suite with three structural regression checks covering settings save/restore, restore ordering and approval persistence. Updated README to explain browser-local recovery and its limits.
+- Code commits: application `24398c9c440b7f993298bf60515f2977932afa48`, smoke tests `3b54a26d5966552b2df3ad930f76efaf59b8defc`, README `8145c607b2c8a140ee15286f89cabf6c957e3af8`, approval-write completion `de35e9831a1a9bf1d719ecd0463ef879e44a6a38`.
+- Hosted quality workflow for final code commit `de35e9831a1a9bf1d719ecd0463ef879e44a6a38`, run `48334385004`: all five test steps passed; final job completion was being confirmed at the time of this log update.
+- Next: confirm the final documentation commit's quality workflow and GitHub Pages deployment; then founder should test multi-image project refresh/restore and ZIP extraction on the Pixel 6. This is browser-local recovery, not cloud sync, and no real Android device test has been claimed.
