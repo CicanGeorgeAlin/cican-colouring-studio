@@ -496,3 +496,23 @@ The artwork engine now lives in `assets/line-art-engine.js`, shared by the brows
 - Known limitation retained: interior PDF export is non-bleed only; cover designer remains a concept proof and needs the selected publisher's exact template. ZIP archive is not a universal publisher upload format.
 - Application code commit: `1ce5e2503ab12e0907ab2767be130a86941b0edc`; test and documentation commits recorded in the next verification pass.
 - Next: verify exact final GitHub Pages deployment and ask founder to test ZIP export with multiple approved illustrations and confirm archive contents on device.
+
+
+## Continue — automated repository quality gate
+
+### Pass A — previous complete-book-package release
+
+- Confirmed the previous package-export application commit `1ce5e2503ab12e0907ab2767be130a86941b0edc` is an ancestor of current `main`; comparison reports three commits ahead and zero behind.
+- Re-fetched and inspected the current application tree, `index.html`, `tests/app-smoke.js`, `README.md`, `AUTOPILOT.md`, package export code and package documentation. The package builder, shared preflighted PDF blob path, ZIP manifest files and cover-concept disclaimer remain present.
+- Confirmed the latest GitHub Pages built-in deployment succeeded for exact previous HEAD `4e82e5337c019d11377b70c72a7740852a24c6a7`, Actions run `48152872020`.
+- Confirmed the prior package documentation and smoke-test updates are present in the three commits after the application change.
+- Attempted to obtain a local checkout to execute all test suites, but the execution environment could not resolve github.com. No test execution is claimed in this Pass A. The existing log records prior regression results, but this cycle will add a repeatable hosted test gate.
+
+### Pass B — automated quality workflow
+
+- Added `.github/workflows/quality-checks.yml` to run on pushes to `main`, pull requests targeting `main`, and manual dispatch.
+- The workflow uses GitHub-hosted Ubuntu runners and Node.js 22, then runs the structural smoke suite, classic line-art tests, experimental clean line-art tests, book-layout/PDF mock tests and print-preflight tests.
+- Updated README with the exact local commands and a clear explanation of what passing synthetic/structural tests do and do not prove.
+- This is an automated regression gate, not a browser UI test, real-photo aesthetic benchmark, actual PDF inspection, mobile-device test or publisher acceptance check.
+- Workflow and documentation commits: workflow `216ca547a03e9dcedc0a088dcf87b77f22c3f8e2`; README `925f8e4b0c2f3ce6e0410621615be80243ad9d6e`.
+- Pending: re-fetch and verify the workflow and README from `main`; update this log with the final commit; inspect the quality workflow run and GitHub Pages deployment for the exact final `main` SHA. Do not mark this cycle complete until both required checks are green.
