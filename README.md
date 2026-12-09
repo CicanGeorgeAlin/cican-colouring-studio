@@ -78,6 +78,18 @@ The studio includes a keyboard-visible skip link, explicit form-label associatio
 
 Open `index.html` in a modern browser. No build step is required. PDF export loads jsPDF from a CDN and therefore requires an internet connection for that feature.
 
+## Automated quality checks
+
+GitHub Actions runs the complete dependency-free Node.js test suite on pushes to `main`, pull requests targeting `main`, and manual workflow dispatch. The workflow runs:
+
+1. `node tests/app-smoke.js`
+2. `node tests/line-art-regression.js`
+3. `node tests/line-art-clean-regression.js`
+4. `node tests/book-layout-regression.js`
+5. `node tests/print-preflight-regression.js`
+
+Run the same commands locally from the repository root with Node.js 22 or later. A passing workflow verifies the checked-in structural and synthetic regression tests; it does not replace real-browser interaction, real-photo visual review, PDF inspection, mobile-device testing or publisher acceptance.
+
 ## Roadmap
 
 1. Publisher-specific print profiles and validated PDF preflight.
@@ -88,11 +100,6 @@ Open `index.html` in a modern browser. No build step is required. PDF export loa
 6. Automated project catalogue and batch management.
 
 **Studio principle:** original photographs remain separate and unchanged; every exported file must be checked against the selected publisher's current specifications before it is described as print-ready.
-
-
-## Run the structural smoke checks
-
-With Node.js installed, run `node tests/app-smoke.js` from the repository root. This dependency-free check validates the HTML landmark/title, unique IDs, explicit label targets, inline JavaScript syntax, shared-engine load order, local relative references, key recovery/export hooks and core paper-and-ink theme tokens. It is a static smoke test only; it does not simulate browser interactions, IndexedDB, PDF generation, screen readers or mobile performance. The line-art algorithm regression suite remains separate: `node tests/line-art-regression.js`.
 
 
 ### Arrange colouring pages before export
@@ -116,9 +123,6 @@ Before building an interior PDF, use **Check print readiness** to review basic s
 ### Automated print-preflight regression tests
 
 The rule-based preflight checks live in `assets/print-preflight.js`, separate from the page interface so they can be tested independently. Run `node tests/print-preflight-regression.js` to exercise valid projects, missing approvals, unsupported bleed, stale artwork dimensions, low source resolution, crop warnings, unapproved pages, custom trim bounds, unsafe raster dimensions and missing dimension data. These are unit-level rule tests; they do not generate or inspect a PDF and do not replace browser or publisher testing.
-
-
-The app's structural smoke checks also verify that the standalone preflight module is loaded before the app and that the browser UI calls the shared evaluator. The independent preflight scenario suite is separate from the broader structural smoke suite.
 
 
 ### Shared book layout and page geometry
