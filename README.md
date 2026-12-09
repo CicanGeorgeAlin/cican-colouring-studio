@@ -23,7 +23,7 @@ The first browser-based studio includes:
 - Browser-side black-and-white line-art conversion using a shared Sobel/non-maximum-suppression engine in `assets/line-art-engine.js`. Compact direction storage reduces working memory. Output quality is image-dependent and requires visual review.
 - Synthetic regression tests for blank images, vertical/horizontal/diagonal step edges, deterministic output, white borders and invalid dimensions. Run with `node tests/line-art-regression.js` (Node.js required).
 - Original-versus-line-art comparison slider.
-- Local IndexedDB photo storage, organised by project and restored after refresh on the same browser/device.
+- Local IndexedDB photo storage, organised by project and restored after refresh on the same browser/device. Project-specific book settings (publisher, trim, bleed, DPI, fit, conversion method, title, author, opening pages and cover-concept inputs) are saved in that browser's local storage. Per-image approval and gallery order are also restored; approvals are retained only when the artwork successfully regenerates under the restored settings. This is browser-local recovery, not cloud sync or a cross-device backup.
 - Explicit artwork approval before book assembly.
 - PNG export with embedded DPI metadata matching the selected export resolution.
 - Trim-size and DPI calculations for common book formats.
@@ -104,7 +104,7 @@ Run the same commands locally from the repository root with Node.js 22 or later.
 
 ### Arrange colouring pages before export
 
-In the Artwork gallery, use the up and down arrow controls on each photo card to move that illustration earlier or later in the book. The chosen order is saved locally in the same browser for that project and restored when the project is reopened. The interior PDF follows the visible gallery order, including only finished illustrations you have approved. This order is browser-local and is not synced to another device.
+In the Artwork gallery, use the up and down arrow controls on each photo card to move that illustration earlier or later in the book. The chosen order is saved locally in the same browser for that project and restored when the project is reopened. Book settings and each image's approval state are also saved per project. When restored, artwork is regenerated from the saved original under the saved settings; an approval is retained only if that regeneration succeeds. The interior PDF follows the visible gallery order, including only finished illustrations you have approved. This order is browser-local and is not synced to another device.
 
 
 ### Preview the interior before exporting
